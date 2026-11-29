@@ -1,163 +1,289 @@
 /* ==========================================================================
    VELZ CELULARES — Catálogo 2026
-   GSAP + ScrollTrigger + Lenis Smooth Experience & Interactive Components
+   Apple-Grade Showcase Engine · Preloading · Lenis + GSAP ScrollTrigger
    ========================================================================== */
 
 (() => {
   "use strict";
 
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WHATSAPP_BASE = "https://wa.me/51930278973";
 
-  // Exact catalog inventory extracted from the 16 Canva slides
-  const CATALOG_DATA = [
-    {
+  // Catálogo oficial 2026: precios, capacidades, especificaciones y fotografías transparentes reales
+  const MODELS = {
+    "iphone-13": {
       id: "iphone-13",
+      series: "13",
       name: "IPHONE 13",
-      colors: ["BLANCO", "NEGRO", "ROJO", "AZUL", "ROSADO"],
-      capacities: [{ cap: "128 GB", price: "$1500 SOLES" }]
+      slideNote: "SERIE 13 · LÁMINA 03",
+      defaultColor: "ROSADO",
+      capacities: [{ cap: "128 GB", price: "$1500 SOLES" }],
+      specs: ['6,1" Super Retina XDR', "A15 BIONIC", "4 GB RAM", "128 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "BLANCO", label: "Blanco (Starlight)", swatch: "#F2F2EE", file: "assets/phones/iphone-13-blanco.png" },
+        { key: "NEGRO", label: "Negro (Midnight)", swatch: "#1F2024", file: "assets/phones/iphone-13-negro.png" },
+        { key: "ROJO", label: "Rojo (PRODUCT)RED", swatch: "#BA1E2A", file: "assets/phones/iphone-13-rojo.png" },
+        { key: "AZUL", label: "Azul", swatch: "#29698E", file: "assets/phones/iphone-13-azul.png" },
+        { key: "ROSADO", label: "Rosado", swatch: "#F3CFD6", file: "assets/phones/iphone-13-rosado.png" }
+      ]
     },
-    {
+    "iphone-13-pro": {
       id: "iphone-13-pro",
+      series: "13",
       name: "IPHONE 13 PRO",
-      colors: ["NEGRO", "BLANCO", "DORADO", "AZUL", "GRAFITO"],
+      slideNote: "SERIE 13 · LÁMINA 04",
+      defaultColor: "GRAFITO",
       capacities: [
         { cap: "128 GB", price: "$1890 SOLES" },
         { cap: "256 GB", price: "$1990 SOLES" }
+      ],
+      specs: ["SUPER RETINA XDR 6,1\"", "A15 BIONIC", "6 GB RAM", "12 · 12 · 12 MP"],
+      colors: [
+        { key: "NEGRO", label: "Negro Grafito", swatch: "#232326", file: "assets/phones/iphone-13-pro-negro.png" },
+        { key: "BLANCO", label: "Blanco (Plata)", swatch: "#F1F2F4", file: "assets/phones/iphone-13-pro-blanco.png" },
+        { key: "DORADO", label: "Dorado", swatch: "#DFC79A", file: "assets/phones/iphone-13-pro-dorado.png" },
+        { key: "AZUL", label: "Azul Sierra", swatch: "#6F92B2", file: "assets/phones/iphone-13-pro-azul.png" },
+        { key: "GRAFITO", label: "Grafito", swatch: "#59595D", file: "assets/phones/iphone-13-pro-grafito.png" }
       ]
     },
-    {
+    "iphone-13-pro-max": {
       id: "iphone-13-pro-max",
+      series: "13",
       name: "IPHONE 13 PRO MAX",
-      colors: ["NEGRO", "PLATA", "DORADO", "AZUL", "GRAFITO"],
+      slideNote: "SERIE 13 · LÁMINA 04",
+      defaultColor: "AZUL",
       capacities: [
         { cap: "128 GB", price: "$2190 SOLES" },
         { cap: "256 GB", price: "$2290 SOLES" }
+      ],
+      specs: ["A15 BIONIC", "48 · 12 · 12 MP", "6 GB RAM LPDDR5X", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "NEGRO", label: "Negro Grafito", swatch: "#232326", file: "assets/phones/iphone-13-pro-max-negro.png" },
+        { key: "PLATA", label: "Plata", swatch: "#E4E6E8", file: "assets/phones/iphone-13-pro-max-plata.png" },
+        { key: "DORADO", label: "Dorado", swatch: "#DFC79A", file: "assets/phones/iphone-13-pro-max-dorado.png" },
+        { key: "AZUL", label: "Azul Sierra", swatch: "#6F92B2", file: "assets/phones/iphone-13-pro-max-azul.png" },
+        { key: "GRAFITO", label: "Grafito", swatch: "#59595D", file: "assets/phones/iphone-13-pro-max-grafito.png" }
       ]
     },
-    {
+    "iphone-14": {
       id: "iphone-14",
+      series: "14",
       name: "IPHONE 14",
-      colors: ["BLANCO", "NEGRO", "ROJO", "AZUL"],
-      capacities: [{ cap: "128 GB", price: "$1699 SOLES" }]
+      slideNote: "SERIE 14 · LÁMINA 05",
+      defaultColor: "AZUL",
+      capacities: [{ cap: "128 GB", price: "$1699 SOLES" }],
+      specs: ['6,1" Super Retina XDR', "A15 BIONIC", "6 GB RAM LPDDR5X", "128 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "BLANCO", label: "Blanco (Starlight)", swatch: "#F5F5F0", file: "assets/phones/iphone-14-blanco.png" },
+        { key: "NEGRO", label: "Negro (Midnight)", swatch: "#1C2127", file: "assets/phones/iphone-14-negro.png" },
+        { key: "ROJO", label: "Rojo (PRODUCT)RED", swatch: "#E11D2D", file: "assets/phones/iphone-14-rojo.png" },
+        { key: "AZUL", label: "Azul", swatch: "#8CA8BE", file: "assets/phones/iphone-14-azul.png" }
+      ]
     },
-    {
+    "iphone-14-pro": {
       id: "iphone-14-pro",
+      series: "14",
       name: "IPHONE 14 PRO",
-      colors: ["MORADO", "NEGRO", "PLATA", "ORO"],
+      slideNote: "SERIE 14 · LÁMINA 06",
+      defaultColor: "MORADO",
       capacities: [
         { cap: "128 GB", price: "$2190 SOLES" },
         { cap: "256 GB", price: "$2290 SOLES" }
+      ],
+      specs: ["PANTALLA DE 120 Hz", "48 · 12 · 12 MP", "6 GB RAM", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "MORADO", label: "Morado Oscuro", swatch: "#594F63", file: "assets/phones/iphone-14-pro-morado.png" },
+        { key: "NEGRO", label: "Negro Espacial", swatch: "#1F2022", file: "assets/phones/iphone-14-pro-negro.png" },
+        { key: "PLATA", label: "Plata", swatch: "#EAEAE6", file: "assets/phones/iphone-14-pro-plata.png" },
+        { key: "ORO", label: "Oro", swatch: "#DFCBA1", file: "assets/phones/iphone-14-pro-oro.png" }
       ]
     },
-    {
+    "iphone-14-pro-max": {
       id: "iphone-14-pro-max",
+      series: "14",
       name: "IPHONE 14 PRO MAX",
-      colors: ["MORADO", "NEGRO", "PLATA", "DORADO"],
+      slideNote: "SERIE 14 · LÁMINA 07",
+      defaultColor: "MORADO",
       capacities: [
         { cap: "128 GB", price: "$2550 SOLES" },
         { cap: "256 GB", price: "$2650 SOLES" }
+      ],
+      specs: ["A16 BIONIC", "48 · 12 · 12 MP", "6 GB RAM LPDDR5X", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "MORADO", label: "Morado Oscuro", swatch: "#594F63", file: "assets/phones/iphone-14-pro-max-morado.png" },
+        { key: "NEGRO", label: "Negro Espacial", swatch: "#1F2022", file: "assets/phones/iphone-14-pro-max-negro.png" },
+        { key: "PLATA", label: "Plata", swatch: "#EAEAE6", file: "assets/phones/iphone-14-pro-max-plata.png" },
+        { key: "DORADO", label: "Dorado", swatch: "#DFCBA1", file: "assets/phones/iphone-14-pro-max-dorado.png" }
       ]
     },
-    {
+    "iphone-15": {
       id: "iphone-15",
+      series: "15",
       name: "IPHONE 15",
-      colors: ["ROSADO", "BLANCO", "NEGRO", "CELESTE"],
-      capacities: [{ cap: "128 GB", price: "$2150 SOLES" }]
+      slideNote: "SERIE 15 · LÁMINA 08",
+      defaultColor: "ROSADO",
+      capacities: [{ cap: "128 GB", price: "$2150 SOLES" }],
+      specs: ["A16 BIONIC", "DYNAMIC ISLAND", "6 GB RAM", "128 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "ROSADO", label: "Rosado", swatch: "#F2D5DB", file: "assets/phones/iphone-15-rosado.png" },
+        { key: "BLANCO", label: "Blanco Glacial", swatch: "#F5F5F7", file: "assets/phones/iphone-15-blanco.png" },
+        { key: "NEGRO", label: "Negro", swatch: "#282A2E", file: "assets/phones/iphone-15-negro.png" },
+        { key: "CELESTE", label: "Celeste", swatch: "#CBDCE8", file: "assets/phones/iphone-15-celeste.png" }
+      ]
     },
-    {
+    "iphone-15-pro": {
       id: "iphone-15-pro",
+      series: "15",
       name: "IPHONE 15 PRO",
-      colors: ["TIT. NATURAL", "TIT. AZUL", "TIT. BLANCO", "TIT. NEGRO"],
+      slideNote: "SERIE 15 · LÁMINA 09",
+      defaultColor: "TIT. BLANCO",
       capacities: [
         { cap: "128 GB", price: "$2650 SOLES" },
         { cap: "256 GB", price: "$2750 SOLES" }
+      ],
+      specs: ["48 · 12 · 12 MP", "3.290 MAH", "8 GB DE RAM", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "TIT. NATURAL", label: "Titanio Natural", swatch: "#B7B2A8", file: "assets/phones/iphone-15-pro-tit-natural.png" },
+        { key: "TIT. AZUL", label: "Titanio Azul", swatch: "#37495E", file: "assets/phones/iphone-15-pro-tit-azul.png" },
+        { key: "TIT. BLANCO", label: "Titanio Blanco", swatch: "#F1F1ED", file: "assets/phones/iphone-15-pro-tit-blanco.png" },
+        { key: "TIT. NEGRO", label: "Titanio Negro", swatch: "#2B2C2F", file: "assets/phones/iphone-15-pro-tit-negro.png" }
       ]
     },
-    {
+    "iphone-15-pro-max": {
       id: "iphone-15-pro-max",
+      series: "15",
       name: "IPHONE 15 PRO MAX",
-      colors: ["NEGRO", "BLANCO", "AZUL", "NATURAL"],
-      capacities: [{ cap: "256 GB", price: "$3100 SOLES" }]
+      slideNote: "SERIE 15 · LÁMINA 10",
+      defaultColor: "AZUL",
+      capacities: [{ cap: "256 GB", price: "$3100 SOLES" }],
+      specs: ["A17 PRO BIONIC", "48 · 12 · 12 MP · 4.422 MAH", "8 GB DE RAM", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "NEGRO", label: "Titanio Negro", swatch: "#2D2E32", file: "assets/phones/iphone-15-pro-max-negro.png" },
+        { key: "BLANCO", label: "Titanio Blanco", swatch: "#F1F1EE", file: "assets/phones/iphone-15-pro-max-blanco.png" },
+        { key: "AZUL", label: "Titanio Azul", swatch: "#3D516B", file: "assets/phones/iphone-15-pro-max-azul.png" },
+        { key: "NATURAL", label: "Titanio Natural", swatch: "#BEB9AF", file: "assets/phones/iphone-15-pro-max-natural.png" }
+      ]
     },
-    {
+    "iphone-16": {
       id: "iphone-16",
+      series: "16",
       name: "IPHONE 16",
-      colors: ["MORADO", "ROSADO", "BLANCO", "VERDE", "NEGRO"],
+      slideNote: "SERIE 16 · LÁMINA 11",
+      defaultColor: "MORADO",
       capacities: [
         { cap: "128 GB", price: "$2650 SOLES" },
         { cap: "256 GB", price: "$2750 SOLES" }
+      ],
+      specs: ["A18 BIONIC", '6,1" Super Retina XDR', "6 GB RAM", "128 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "MORADO", label: "Morado (Ultramarino)", swatch: "#7B8CE8", file: "assets/phones/iphone-16-morado.png" },
+        { key: "ROSADO", label: "Rosado", swatch: "#F1A7D2", file: "assets/phones/iphone-16-rosado.png" },
+        { key: "BLANCO", label: "Blanco", swatch: "#F5F5F7", file: "assets/phones/iphone-16-blanco.png" },
+        { key: "VERDE", label: "Verde Azulado", swatch: "#98CEC6", file: "assets/phones/iphone-16-verde.png" },
+        { key: "NEGRO", label: "Negro", swatch: "#222327", file: "assets/phones/iphone-16-negro.png" }
       ]
     },
-    {
+    "iphone-16-pro": {
       id: "iphone-16-pro",
+      series: "16",
       name: "IPHONE 16 PRO",
-      colors: ["TIT. DESIERTO", "TIT. NATURAL", "TIT. BLANCO", "TIT. NEGRO"],
+      slideNote: "SERIE 16 · LÁMINA 12",
+      defaultColor: "TIT. NEGRO",
       capacities: [
         { cap: "128 GB", price: "$3150 SOLES" },
         { cap: "256 GB", price: "$3350 SOLES" }
+      ],
+      specs: ["A18 PRO BIONIC", 'SUPER RETINA XDR 6,3"', "48 · 48 · 12 MP", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "TIT. DESIERTO", label: "Titanio Desierto", swatch: "#C5A891", file: "assets/phones/iphone-16-pro-tit-desierto.png" },
+        { key: "TIT. NATURAL", label: "Titanio Natural", swatch: "#B7B2A8", file: "assets/phones/iphone-16-pro-tit-natural.png" },
+        { key: "TIT. BLANCO", label: "Titanio Blanco", swatch: "#F1F1EE", file: "assets/phones/iphone-16-pro-tit-blanco.png" },
+        { key: "TIT. NEGRO", label: "Titanio Negro", swatch: "#262629", file: "assets/phones/iphone-16-pro-tit-negro.png" }
       ]
     },
-    {
+    "iphone-16-pro-max": {
       id: "iphone-16-pro-max",
+      series: "16",
       name: "IPHONE 16 PRO MAX",
-      colors: ["TIT. DESIERTO", "TIT. NATURAL", "TIT. BLANCO", "TIT. NEGRO"],
-      capacities: [{ cap: "256 GB", price: "$3650 SOLES" }]
+      slideNote: "SERIE 16 · LÁMINA 12",
+      defaultColor: "TIT. NATURAL",
+      capacities: [{ cap: "256 GB", price: "$3650 SOLES" }],
+      specs: ["A18 PRO BIONIC", 'SUPER RETINA XDR 6,9"', "48 · 48 · 12 MP", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "TIT. DESIERTO", label: "Titanio Desierto", swatch: "#C5A891", file: "assets/phones/iphone-16-pro-max-tit-desierto.png" },
+        { key: "TIT. NATURAL", label: "Titanio Natural", swatch: "#B7B2A8", file: "assets/phones/iphone-16-pro-max-tit-natural.png" },
+        { key: "TIT. BLANCO", label: "Titanio Blanco", swatch: "#F1F1EE", file: "assets/phones/iphone-16-pro-max-tit-blanco.png" },
+        { key: "TIT. NEGRO", label: "Titanio Negro", swatch: "#262629", file: "assets/phones/iphone-16-pro-max-tit-negro.png" }
+      ]
     },
-    {
+    "iphone-17": {
       id: "iphone-17",
+      series: "17",
       name: "IPHONE 17",
-      colors: ["BLANCO", "NEGRO", "ROSADO", "VERDE", "AZUL"],
-      capacities: [{ cap: "256 GB", price: "$3450 SOLES" }]
-    },
-    {
-      id: "iphone-17-pro",
-      name: "IPHONE 17 PRO",
-      colors: ["ANARANJADO", "NEGRO", "PLATA"],
-      capacities: [{ cap: "256 GB", price: "$4650 SOLES" }]
-    },
-    {
-      id: "iphone-17-pro-max",
-      name: "IPHONE 17 PRO MAX",
-      colors: ["ANARANJADO", "NEGRO", "PLATA"],
-      capacities: [{ cap: "256 GB", price: "$4790 SOLES" }]
-    }
-  ];
-
-  const SERIE17_MODELS = {
-    "17": {
-      badge: "LÁMINA 13 / 16 · 48MP On all three cameras",
-      name: "IPHONE 17",
-      price: "$3450 SOLES",
+      slideNote: "SERIE 17 · LÁMINA 13 · NUEVA GENERACIÓN",
+      defaultColor: "ROSADO",
+      capacities: [{ cap: "256 GB", price: "$3450 SOLES" }],
       specs: ["120 Hz", 'LTPO OLED 6,3"', "8 GB RAM", "256 GB ALMACENAMIENTO"],
-      colors: "Colores: BLANCO · NEGRO · ROSADO · VERDE · AZUL",
-      img: "assets/iphone-17.svg",
-      alt: "iPhone 17 Lavanda",
-      target: "#slide-13"
+      colors: [
+        { key: "BLANCO", label: "Blanco", swatch: "#F5F5F7", file: "assets/phones/iphone-17-blanco.png" },
+        { key: "NEGRO", label: "Negro", swatch: "#1F2024", file: "assets/phones/iphone-17-negro.png" },
+        { key: "ROSADO", label: "Rosado (Lavanda)", swatch: "#E5CFE8", file: "assets/phones/iphone-17-rosado.png" },
+        { key: "VERDE", label: "Verde Salvia", swatch: "#98C7B4", file: "assets/phones/iphone-17-verde.png" },
+        { key: "AZUL", label: "Azul Neblina", swatch: "#7EA7D9", file: "assets/phones/iphone-17-azul.png" }
+      ]
     },
-    "17pro": {
-      badge: "LÁMINA 14 / 16 · 48MP On all three cameras",
+    "iphone-17-pro": {
+      id: "iphone-17-pro",
+      series: "17",
       name: "IPHONE 17 PRO",
-      price: "$4650 SOLES",
-      specs: ['OLED XDR 6,3"', "48. 48. 48 mp", "8 GB RAM", "256 GB ALMACENAMIENTO"],
-      colors: "Colores: ANARANJADO · NEGRO · PLATA",
-      img: "assets/iphone-17-pro.svg",
-      alt: "iPhone 17 Pro Plata, Anaranjado y Negro",
-      target: "#slide-14"
+      slideNote: "SERIE 17 · LÁMINA 14 · 48MP ON ALL THREE CAMERAS",
+      defaultColor: "ANARANJADO",
+      capacities: [{ cap: "256 GB", price: "$4650 SOLES" }],
+      specs: ['OLED XDR 6,3"', "48 · 48 · 48 MP", "8 GB RAM", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "ANARANJADO", label: "Anaranjado Cósmico", swatch: "#E97A35", file: "assets/phones/iphone-17-pro-anaranjado.png" },
+        { key: "NEGRO", label: "Negro (Azul Profundo)", swatch: "#2B3448", file: "assets/phones/iphone-17-pro-negro.png" },
+        { key: "PLATA", label: "Plata", swatch: "#E6E7EB", file: "assets/phones/iphone-17-pro-plata.png" }
+      ]
     },
-    "17pm": {
-      badge: "LÁMINA 15 / 16 · 48MP On all three cameras",
+    "iphone-17-pro-max": {
+      id: "iphone-17-pro-max",
+      series: "17",
       name: "IPHONE 17 PRO MAX",
-      price: "$4790 SOLES",
-      specs: ['OLED XDR 6,3"', "48. 48. 48 mp", "8 GB RAM", "256 GB ALMACENAMIENTO"],
-      colors: "Colores: ANARANJADO · NEGRO · PLATA",
-      img: "assets/iphone-17-pro.svg",
-      alt: "iPhone 17 Pro Max Plata, Anaranjado y Negro",
-      target: "#slide-15"
+      slideNote: "SERIE 17 · LÁMINA 15 · 48MP ON ALL THREE CAMERAS",
+      defaultColor: "ANARANJADO",
+      capacities: [{ cap: "256 GB", price: "$4790 SOLES" }],
+      specs: ['OLED XDR 6,3"', "48 · 48 · 48 MP", "8 GB RAM", "256 GB ALMACENAMIENTO"],
+      colors: [
+        { key: "ANARANJADO", label: "Anaranjado Cósmico", swatch: "#E97A35", file: "assets/phones/iphone-17-pro-max-anaranjado.png" },
+        { key: "NEGRO", label: "Negro (Azul Profundo)", swatch: "#2B3448", file: "assets/phones/iphone-17-pro-max-negro.png" },
+        { key: "PLATA", label: "Plata", swatch: "#E6E7EB", file: "assets/phones/iphone-17-pro-max-plata.png" }
+      ]
     }
   };
 
   /* ------------------------------------------------------------------------
-     1. Lenis Smooth Scroll + GSAP ScrollTrigger Setup
+     Image Preloader (Zero-flicker Apple-style color switching)
+     ------------------------------------------------------------------------ */
+  const preloadedUrls = new Set();
+  function preloadImage(src) {
+    if (!src || preloadedUrls.has(src)) return;
+    preloadedUrls.add(src);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+  }
+
+  function preloadSeries(seriesKey) {
+    Object.values(MODELS).forEach((model) => {
+      if (model.series === seriesKey) {
+        model.colors.forEach((c) => preloadImage(c.file));
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Lenis Smooth Scroll + GSAP ScrollTrigger Setup
      ------------------------------------------------------------------------ */
   let lenis = null;
   const hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
@@ -168,10 +294,10 @@
 
   if (!REDUCED_MOTION && typeof window.Lenis !== "undefined") {
     lenis = new Lenis({
-      duration: 1.08,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4
+      touchMultiplier: 1.35
     });
 
     if (hasGSAP) {
@@ -181,8 +307,8 @@
       });
       gsap.ticker.lagSmoothing(0);
     } else {
-      const rafLoop = (time) => {
-        lenis.raf(time);
+      const rafLoop = (t) => {
+        lenis.raf(t);
         requestAnimationFrame(rafLoop);
       };
       requestAnimationFrame(rafLoop);
@@ -192,11 +318,11 @@
   function scrollToTarget(selector) {
     const target = document.querySelector(selector);
     if (!target) return;
-    const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 64;
-    const offset = selector === "#slide-01" ? 0 : -(headerH + 2);
+    const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 58;
+    const offset = selector === "#portada" ? 0 : -(headerH - 1);
 
     if (lenis) {
-      lenis.scrollTo(target, { offset, duration: 1.05 });
+      lenis.scrollTo(target, { offset, duration: 1.0 });
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY + offset;
       window.scrollTo({ top: Math.max(0, top), behavior: REDUCED_MOTION ? "auto" : "smooth" });
@@ -204,83 +330,342 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Active Slide State, Progress Bars & Theme Sync
+     Header Sync, Progress Bar & Active Section
      ------------------------------------------------------------------------ */
   const siteHeader = document.getElementById("siteHeader");
-  const headerBearImg = document.getElementById("headerBearImg");
-  const slideCounter = document.getElementById("headerSlideCounter");
   const topProgressFill = document.getElementById("topProgressFill");
-  const railProgress = document.getElementById("railProgress");
-  const slideRail = document.getElementById("slideRail");
-  const railDots = Array.from(document.querySelectorAll(".rail-dot"));
   const seriesLinks = Array.from(document.querySelectorAll(".series-nav__link"));
-  const drawerLinks = Array.from(document.querySelectorAll(".drawer-link"));
-  const slideSections = Array.from(document.querySelectorAll(".slide-section[data-slide]"));
+  const catalogSections = Array.from(document.querySelectorAll(".catalog-section[data-series]"));
 
-  const s14TitleEl = document.getElementById("s14ActiveTitle");
-  const s14PriceEl = document.getElementById("s14ActivePrice");
-  const s14Tabs = Array.from(document.querySelectorAll("[data-s14-tab]"));
-
-  function setActiveSlide(section) {
+  function setActiveSeries(section) {
     if (!section) return;
-    const slideNum = section.dataset.slide;
     const series = section.dataset.series;
     const theme = section.dataset.headerTheme || "light";
-
-    if (slideCounter) slideCounter.textContent = `${slideNum} / 16`;
     if (siteHeader) siteHeader.dataset.theme = theme;
-    if (headerBearImg) {
-      headerBearImg.src = theme === "dark" ? "assets/velz-bear-light.svg" : "assets/velz-bear.svg";
-    }
-    document.body.dataset.theme = theme;
-    if (slideRail) slideRail.classList.toggle("is-dark", theme === "dark");
-
-    railDots.forEach((dot) => {
-      dot.classList.toggle("is-active", dot.dataset.target === `#slide-${slideNum}`);
-    });
 
     seriesLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.dataset.series === series);
+      link.classList.toggle("is-active", link.dataset.seriesLink === series);
     });
-
-    drawerLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === `#slide-${slideNum}`);
-    });
-
-    if (section.dataset.s14Title && s14TitleEl && s14PriceEl) {
-      s14TitleEl.textContent = section.dataset.s14Title;
-      s14PriceEl.textContent = section.dataset.s14Price || "";
-      s14Tabs.forEach((tab) => {
-        tab.classList.toggle("is-active", tab.dataset.s14Tab === slideNum);
-      });
-    }
   }
 
   function updateScrollProgress() {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     if (topProgressFill) {
-      topProgressFill.style.transform = `scaleX(${pct})`;
-    }
-    if (railProgress) {
-      railProgress.style.transform = `scaleY(${pct})`;
-    }
-    if (window.scrollY < 40 && slideSections.length) {
-      setActiveSlide(slideSections[0]);
+      topProgressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
   }
-
   window.addEventListener("scroll", updateScrollProgress, { passive: true });
   updateScrollProgress();
 
   /* ------------------------------------------------------------------------
-     3. GSAP Scroll Animations (GPU-only: transform, opacity, clip-path)
+     Series Two-Column Showcases (Model Tabs + Storage + Real Image Swatches)
      ------------------------------------------------------------------------ */
-  function revealPassedElements() {
-    const vh = window.innerHeight || 800;
-    document.querySelectorAll("[data-stagger-item], [data-clip-reveal], [data-stagger-lines] .reveal-line__inner").forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.96) {
+  const showcaseControllers = new Map();
+
+  function buildWhatsAppHref(modelName, cap, colorKey, price) {
+    const text = `Hola Velz Celulares, me interesa el ${modelName} (${cap}) en color ${colorKey} (${price})`;
+    return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
+  }
+
+  document.querySelectorAll("[data-showcase]").forEach((sectionEl) => {
+    const seriesKey = sectionEl.dataset.showcase;
+    const tabBtns = Array.from(sectionEl.querySelectorAll("[data-model-id]"));
+    const stageImg = sectionEl.querySelector("[data-stage-img]");
+    const eyebrowEl = sectionEl.querySelector("[data-spec-eyebrow]");
+    const titleEl = sectionEl.querySelector("[data-spec-title]");
+    const priceEl = sectionEl.querySelector("[data-spec-price]");
+    const storageBox = sectionEl.querySelector("[data-storage-pills]");
+    const colorCaptionEl = sectionEl.querySelector("[data-color-caption]");
+    const swatchRowEl = sectionEl.querySelector("[data-swatch-row]");
+    const specListEl = sectionEl.querySelector("[data-spec-list]");
+    const waCtaEl = sectionEl.querySelector("[data-wa-cta]");
+
+    const initialTab = tabBtns.find((b) => b.classList.contains("is-active")) || tabBtns[0];
+    const initialModelId = initialTab ? initialTab.dataset.modelId : "";
+    const initialModel = MODELS[initialModelId];
+    if (!initialModel) return;
+
+    const state = {
+      modelId: initialModelId,
+      capIndex: 0,
+      colorKey: initialModel.defaultColor || initialModel.colors[0].key,
+      swapToken: 0
+    };
+
+    function swapImage(newSrc, newAlt, animateSwap) {
+      if (!stageImg) return;
+      preloadImage(newSrc);
+      const token = ++state.swapToken;
+
+      const commitSrc = () => {
+        if (token !== state.swapToken) return;
+        stageImg.alt = newAlt;
+        stageImg.src = newSrc;
+        const done = () => {
+          if (token !== state.swapToken) return;
+          requestAnimationFrame(() => stageImg.classList.remove("is-swapping"));
+        };
+        if (typeof stageImg.decode === "function") {
+          stageImg.decode().then(done).catch(done);
+        } else {
+          done();
+        }
+      };
+
+      if (!animateSwap || REDUCED_MOTION) {
+        commitSrc();
+        return;
+      }
+
+      stageImg.classList.add("is-swapping");
+      window.setTimeout(commitSrc, 95);
+    }
+
+    function updateCommerceUI(animatePrice) {
+      const m = MODELS[state.modelId];
+      const capObj = m.capacities[state.capIndex] || m.capacities[0];
+      const colorObj = m.colors.find((c) => c.key === state.colorKey) || m.colors[0];
+
+      if (priceEl) {
+        priceEl.textContent = capObj.price;
+        if (animatePrice && hasGSAP && !REDUCED_MOTION) {
+          gsap.fromTo(priceEl, { opacity: 0.35, y: 6 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" });
+        }
+      }
+
+      if (colorCaptionEl) {
+        colorCaptionEl.innerHTML = `ACABADO: <strong>${colorObj.label.toUpperCase()}</strong>`;
+      }
+
+      if (specListEl) {
+        const specsRendered = m.specs.map((item) => {
+          if (item.includes("ALMACENAMIENTO") && m.capacities.length > 1) {
+            return `${capObj.cap} ALMACENAMIENTO`;
+          }
+          return item;
+        });
+        specListEl.innerHTML = specsRendered.map((s) => `<li>${s}</li>`).join("");
+      }
+
+      if (waCtaEl) {
+        waCtaEl.href = buildWhatsAppHref(m.name, capObj.cap, colorObj.key, capObj.price);
+      }
+    }
+
+    function renderModel(modelId, animateTransition) {
+      const m = MODELS[modelId];
+      if (!m) return;
+
+      state.modelId = modelId;
+      state.capIndex = 0;
+      state.colorKey = m.defaultColor || m.colors[0].key;
+
+      // Update model tabs
+      tabBtns.forEach((btn) => {
+        const active = btn.dataset.modelId === modelId;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      if (eyebrowEl) eyebrowEl.textContent = m.slideNote;
+      if (titleEl) {
+        titleEl.textContent = m.name;
+        if (animateTransition && hasGSAP && !REDUCED_MOTION) {
+          gsap.fromTo(titleEl, { opacity: 0.25, y: 8 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" });
+        }
+      }
+
+      // Render storage pills
+      if (storageBox) {
+        storageBox.innerHTML = "";
+        m.capacities.forEach((capItem, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `storage-pill${idx === 0 ? " is-active" : ""}`;
+          btn.dataset.cap = capItem.cap;
+          btn.textContent = capItem.cap;
+          btn.addEventListener("click", () => {
+            state.capIndex = idx;
+            storageBox.querySelectorAll(".storage-pill").forEach((b, bi) => b.classList.toggle("is-active", bi === idx));
+            updateCommerceUI(true);
+          });
+          storageBox.appendChild(btn);
+        });
+      }
+
+      // Render real-finish Apple-style swatches
+      if (swatchRowEl) {
+        swatchRowEl.innerHTML = "";
+        m.colors.forEach((c) => {
+          preloadImage(c.file);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `finish-swatch${c.key === state.colorKey ? " is-selected" : ""}`;
+          btn.dataset.color = c.key;
+          btn.setAttribute("aria-label", `${m.name} color ${c.label}`);
+          btn.setAttribute("aria-pressed", String(c.key === state.colorKey));
+          btn.innerHTML = `<span class="finish-swatch__core" style="--swatch:${c.swatch}"></span>`;
+
+          btn.addEventListener("click", () => {
+            if (state.colorKey === c.key) return;
+            state.colorKey = c.key;
+            swatchRowEl.querySelectorAll(".finish-swatch").forEach((el) => {
+              const sel = el.dataset.color === c.key;
+              el.classList.toggle("is-selected", sel);
+              el.setAttribute("aria-pressed", String(sel));
+            });
+            updateCommerceUI(false);
+            swapImage(c.file, `${m.name} en acabado ${c.label}`, true);
+          });
+
+          swatchRowEl.appendChild(btn);
+        });
+      }
+
+      const activeColor = m.colors.find((c) => c.key === state.colorKey) || m.colors[0];
+      updateCommerceUI(animateTransition);
+      swapImage(activeColor.file, `${m.name} en acabado ${activeColor.label}`, animateTransition);
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.modelId === state.modelId) return;
+        renderModel(btn.dataset.modelId, true);
+      });
+    });
+
+    // Hydrate initial model without fade-out flash
+    renderModel(state.modelId, false);
+    showcaseControllers.set(seriesKey, {
+      selectModel: (modelId) => {
+        if (modelId && MODELS[modelId] && modelId !== state.modelId) {
+          renderModel(modelId, true);
+        }
+      },
+      preload: () => preloadSeries(seriesKey)
+    });
+  });
+
+  // Preload all phone images cleanly once page settles so any interaction is instantaneous
+  window.addEventListener("load", () => {
+    preloadSeries("13");
+    preloadSeries("14");
+    const runIdle = window.requestIdleCallback || ((cb) => window.setTimeout(cb, 250));
+    runIdle(() => {
+      preloadSeries("15");
+      preloadSeries("16");
+      preloadSeries("17");
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Drawer Index & Navigation Links
+     ------------------------------------------------------------------------ */
+  const drawer = document.getElementById("slideDrawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const drawerOpenBtn = document.getElementById("drawerOpenBtn");
+  const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+
+  function openDrawer() {
+    if (!drawer || !drawerBackdrop) return;
+    drawer.hidden = false;
+    drawerBackdrop.hidden = false;
+    if (drawerOpenBtn) drawerOpenBtn.setAttribute("aria-expanded", "true");
+    if (hasGSAP && !REDUCED_MOTION) {
+      gsap.fromTo(drawerBackdrop, { opacity: 0 }, { opacity: 1, duration: 0.22 });
+      gsap.fromTo(drawer, { xPercent: 100 }, { xPercent: 0, duration: 0.34, ease: "power3.out" });
+    }
+  }
+
+  function closeDrawer() {
+    if (!drawer || !drawerBackdrop || drawer.hidden) return;
+    if (drawerOpenBtn) drawerOpenBtn.setAttribute("aria-expanded", "false");
+    if (hasGSAP && !REDUCED_MOTION) {
+      gsap.to(drawerBackdrop, { opacity: 0, duration: 0.2 });
+      gsap.to(drawer, {
+        xPercent: 100,
+        duration: 0.26,
+        ease: "power2.in",
+        onComplete: () => {
+          drawer.hidden = true;
+          drawerBackdrop.hidden = true;
+        }
+      });
+    } else {
+      drawer.hidden = true;
+      drawerBackdrop.hidden = true;
+    }
+  }
+
+  if (drawerOpenBtn) drawerOpenBtn.addEventListener("click", openDrawer);
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", closeDrawer);
+  if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDrawer();
+  });
+
+  document.querySelectorAll("[data-scroll-to], [data-jump-series]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const series = link.dataset.jumpSeries;
+      const modelId = link.dataset.jumpModel;
+      const targetSel = link.dataset.scrollTo || (series ? `#serie-${series}` : link.getAttribute("href"));
+
+      if (series && modelId && showcaseControllers.has(series)) {
+        showcaseControllers.get(series).selectModel(modelId);
+      }
+
+      if (targetSel && targetSel.startsWith("#")) {
+        e.preventDefault();
+        closeDrawer();
+        scrollToTarget(targetSel);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Interactive Hero Mouse Parallax & GSAP Scroll Animations
+     ------------------------------------------------------------------------ */
+  const heroStage = document.getElementById("heroStage");
+  if (heroStage && hasGSAP && !REDUCED_MOTION && window.matchMedia("(pointer: fine)").matches) {
+    const heroPhones = Array.from(heroStage.querySelectorAll(".hero-phone"));
+    heroStage.addEventListener("mousemove", (e) => {
+      const rect = heroStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      heroPhones.forEach((phone) => {
+        const img = phone.querySelector("img");
+        if (!img) return;
+        const depth = parseFloat(phone.dataset.depth || "1");
+        gsap.to(img, {
+          xPercent: nx * 5 * depth,
+          yPercent: ny * 4 * depth,
+          duration: 0.55,
+          ease: "power2.out",
+          overwrite: "auto"
+        });
+      });
+    });
+
+    heroStage.addEventListener("mouseleave", () => {
+      heroPhones.forEach((phone) => {
+        const img = phone.querySelector("img");
+        if (!img) return;
+        gsap.to(img, {
+          xPercent: 0,
+          yPercent: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+      });
+    });
+  }
+
+  function revealVisibleFallback() {
+    const vh = window.innerHeight || 900;
+    document.querySelectorAll("[data-hero-stagger], [data-stagger-item], [data-clip-reveal], .reveal-line__inner, .stage-pedestal, .showcase-spec-col > *").forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 1.15) {
         el.style.opacity = "1";
         el.style.transform = "none";
         el.style.clipPath = "none";
@@ -289,60 +674,78 @@
   }
 
   if (hasGSAP && !REDUCED_MOTION) {
-    // Hero entrance timeline
+    // Immediate, crisp Hero entrance (never hides phones/text at opacity:0 on frame 0)
     const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
     heroTl
-      .from(".hero-cover .crest-emblem", { y: 22, opacity: 0, duration: 0.65, clearProps: "transform,opacity" })
-      .from(".hero-cover .reveal-line__inner", { yPercent: 108, opacity: 0, duration: 0.72, stagger: 0.1, clearProps: "transform,opacity" }, "-=0.35")
-      .from(".hero-cover__phones", { y: 34, opacity: 0, duration: 0.85, clearProps: "transform,opacity" }, "-=0.45");
+      .from("#portada .reveal-line__inner", { y: 18, duration: 0.45, stagger: 0.06, clearProps: "transform" })
+      .from("#portada [data-hero-stagger]", { y: 12, duration: 0.4, stagger: 0.05, clearProps: "transform" }, "-=0.3")
+      .from(".hero-phone img", { y: 18, scale: 0.97, duration: 0.5, stagger: 0.06, clearProps: "transform,scale" }, "-=0.35");
 
-    // Staggered line reveals on headings
-    document.querySelectorAll("[data-stagger-lines]").forEach((heading) => {
-      const inners = heading.querySelectorAll(".reveal-line__inner");
-      if (!inners.length) return;
+    // Headline reveals per section
+    document.querySelectorAll(".catalog-section:not(#portada) [data-stagger-lines]").forEach((heading) => {
+      const lines = heading.querySelectorAll(".reveal-line__inner");
+      if (!lines.length) return;
       gsap.fromTo(
-        inners,
+        lines,
         { yPercent: 105, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.1,
+          duration: 0.78,
+          stagger: 0.09,
           ease: "power3.out",
           clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: heading,
-            start: "top 90%",
-            once: true,
-            fastScrollEnd: true
-          }
+          scrollTrigger: { trigger: heading, start: "top 90%", once: true }
         }
       );
     });
 
-    // Clean GPU clip-path wipe reveals
-    document.querySelectorAll("[data-clip-reveal]").forEach((el) => {
-      gsap.fromTo(
-        el,
-        { clipPath: "inset(0% 0% 18% 0%)", opacity: 0, y: 18 },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          opacity: 1,
-          y: 0,
-          duration: 0.72,
-          ease: "power3.out",
-          clearProps: "transform,opacity,clipPath",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 92%",
-            once: true,
-            fastScrollEnd: true
+    // Series showcase entrance (phone pedestal + spec column)
+    document.querySelectorAll(".series-showcase").forEach((sec) => {
+      const stageCol = sec.querySelector(".stage-pedestal");
+      const specCol = sec.querySelector(".showcase-spec-col");
+      const sKey = sec.dataset.series;
+
+      if (stageCol) {
+        gsap.fromTo(
+          stageCol,
+          { y: 26, opacity: 0, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.78,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 86%",
+              once: true,
+              onEnter: () => preloadSeries(sKey)
+            }
           }
-        }
-      );
+        );
+      }
+
+      if (specCol) {
+        const items = specCol.children;
+        gsap.fromTo(
+          items,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.065,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: sec, start: "top 82%", once: true }
+          }
+        );
+      }
     });
 
-    // Staggered item groups per section
+    // General stagger & clip items
     document.querySelectorAll("[data-stagger-item]").forEach((el) => {
       gsap.fromTo(
         el,
@@ -353,382 +756,58 @@
           duration: 0.62,
           ease: "power2.out",
           clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 92%",
-            once: true,
-            fastScrollEnd: true
-          }
+          scrollTrigger: { trigger: el, start: "top 92%", once: true }
         }
       );
     });
 
-    // Subtle scroll-linked parallax on phone visuals
-    document.querySelectorAll("[data-parallax]").forEach((visual) => {
-      const shift = visual.dataset.parallax === "hero-phones" ? -26 : -22;
+    document.querySelectorAll("[data-clip-reveal]").forEach((el) => {
       gsap.fromTo(
-        visual,
-        { y: 18 },
+        el,
+        { clipPath: "inset(0% 0% 18% 0%)", opacity: 0, y: 16 },
         {
-          y: shift,
-          ease: "none",
-          scrollTrigger: {
-            trigger: visual.closest("section") || visual,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.55
-          }
+          clipPath: "inset(0% 0% 0% 0%)",
+          opacity: 1,
+          y: 0,
+          duration: 0.72,
+          ease: "power3.out",
+          clearProps: "transform,opacity,clipPath",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true }
         }
       );
     });
 
-    // Active slide tracking via ScrollTrigger
-    slideSections.forEach((section) => {
+    catalogSections.forEach((sec) => {
       ScrollTrigger.create({
-        trigger: section,
-        start: "top 48%",
-        end: "bottom 48%",
-        onEnter: () => setActiveSlide(section),
-        onEnterBack: () => setActiveSlide(section)
+        trigger: sec,
+        start: "top 46%",
+        end: "bottom 46%",
+        onEnter: () => setActiveSeries(sec),
+        onEnterBack: () => setActiveSeries(sec)
       });
     });
 
     window.addEventListener("load", () => {
       ScrollTrigger.refresh();
-      revealPassedElements();
+      revealVisibleFallback();
     });
-  } else {
-    // Fallback / reduced-motion observer for slide indicator
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) setActiveSlide(entry.target);
-          });
-        },
-        { rootMargin: "-42% 0px -42% 0px" }
-      );
-      slideSections.forEach((s) => obs.observe(s));
-    }
-  }
-
-  // Failsafe scroll check so fast jumps never leave passed items faded
-  let scrollCheckTimer = null;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (scrollCheckTimer) clearTimeout(scrollCheckTimer);
-      scrollCheckTimer = setTimeout(revealPassedElements, 180);
-    },
-    { passive: true }
-  );
-
-  /* ------------------------------------------------------------------------
-     4. Smooth Jump Links & Slide Drawer
-     ------------------------------------------------------------------------ */
-  const drawer = document.getElementById("slideIndexDrawer");
-  const drawerBackdrop = document.getElementById("drawerBackdrop");
-  const indexToggle = document.getElementById("indexToggle");
-  const indexClose = document.getElementById("indexClose");
-
-  function openDrawer() {
-    if (!drawer || !drawerBackdrop) return;
-    drawerBackdrop.hidden = false;
-    drawer.classList.add("is-open");
-    drawer.setAttribute("aria-hidden", "false");
-    if (indexToggle) indexToggle.setAttribute("aria-expanded", "true");
-    if (lenis) lenis.stop();
-  }
-
-  function closeDrawer() {
-    if (!drawer || !drawerBackdrop) return;
-    drawer.classList.remove("is-open");
-    drawer.setAttribute("aria-hidden", "true");
-    drawerBackdrop.hidden = true;
-    if (indexToggle) indexToggle.setAttribute("aria-expanded", "false");
-    if (lenis) lenis.start();
-  }
-
-  if (indexToggle) indexToggle.addEventListener("click", openDrawer);
-  if (indexClose) indexClose.addEventListener("click", closeDrawer);
-  if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
-      closeDrawer();
-    }
-  });
-
-  document.querySelectorAll("[data-scroll-to], .rail-dot").forEach((trigger) => {
-    trigger.addEventListener("click", (e) => {
-      const targetSel = trigger.dataset.scrollTo || trigger.dataset.target || trigger.getAttribute("href");
-      if (targetSel && targetSel.startsWith("#")) {
-        e.preventDefault();
-        closeDrawer();
-        scrollToTarget(targetSel);
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     5. Interactive Color Swatches (Real Body Recoloring & Lineup Spotlight)
-     ------------------------------------------------------------------------ */
-  const COLOR_FINISH_MAP = {
-    BLANCO: { hex: "#F7F7F5", sheen: 0.08 },
-    PLATA: { hex: "#EFEFF2", sheen: 0.08 },
-    NEGRO: { hex: "#23252A", sheen: 0.06 },
-    GRAFITO: { hex: "#5B5D63", sheen: 0.05 },
-    ROJO: { hex: "#C81E2E", sheen: 0.02 },
-    AZUL: { hex: "#296B91", sheen: 0.02 },
-    CELESTE: { hex: "#CBE0EE", sheen: 0.04 },
-    ROSADO: { hex: "#F3D1DA", sheen: 0.02 },
-    DORADO: { hex: "#DFC697", sheen: 0.03 },
-    ORO: { hex: "#E2CE9F", sheen: 0.03 },
-    MORADO: { hex: "#625670", sheen: 0.04 },
-    VERDE: { hex: "#8FCECA", sheen: 0.02 },
-    NATURAL: { hex: "#C2BCB2", sheen: 0.03 },
-    "TIT. NATURAL": { hex: "#C2BCB2", sheen: 0.03 },
-    "TIT. AZUL": { hex: "#3E526A", sheen: 0.04 },
-    "TIT. BLANCO": { hex: "#F4F4F0", sheen: 0.08 },
-    "TIT. NEGRO": { hex: "#2D2E32", sheen: 0.06 },
-    "TIT. DESIERTO": { hex: "#D0B199", sheen: 0.03 },
-    ANARANJADO: { hex: "#E97A35", sheen: 0.02 }
-  };
-
-  const MODEL_COLOR_OVERRIDES = {
-    "iphone-13-pro": { AZUL: { hex: "#769AB9", sheen: 0.02 } },
-    "iphone-13-pro-max": { AZUL: { hex: "#769AB9", sheen: 0.02 } },
-    "iphone-16": {
-      MORADO: { hex: "#6E7FEB", sheen: 0.02 },
-      ROSADO: { hex: "#F2A7D4", sheen: 0.02 },
-      BLANCO: { hex: "#F6F6F8", sheen: 0.08 },
-      NEGRO: { hex: "#24262B", sheen: 0.06 }
-    },
-    "iphone-16-pro": { "TIT. NEGRO": { hex: "#2B2C30", sheen: 0.06 } },
-    "iphone-16-pro-max": { "TIT. NEGRO": { hex: "#2B2C30", sheen: 0.06 } },
-    "iphone-17": {
-      ROSADO: { hex: "#E8CFE6", sheen: 0.04 },
-      VERDE: { hex: "#9AD0BA", sheen: 0.02 },
-      AZUL: { hex: "#87B0E0", sheen: 0.02 }
-    }
-  };
-
-  const LINEUP_SPOTS = {
-    "iphone-14": {
-      NEGRO: [0, 13.4],
-      BLANCO: [13.4, 26.3],
-      ROJO: [26.3, 39.4],
-      AZUL: [39.4, 52.3]
-    },
-    "iphone-14-pro-max": {
-      NEGRO: [0, 18.8],
-      PLATA: [18.8, 39.7],
-      DORADO: [39.7, 58.7],
-      MORADO: [58.7, 100]
-    },
-    "iphone-15": {
-      NEGRO: [0, 15.4],
-      CELESTE: [15.4, 32.7],
-      BLANCO: [15.4, 32.7, true],
-      ROSADO: [62.9, 100]
-    },
-    "iphone-15-pro-max": {
-      NEGRO: [0, 19.0],
-      BLANCO: [19.0, 37.7],
-      AZUL: [37.7, 56.6],
-      NATURAL: [56.6, 100]
-    },
-    "iphone-17-pro": {
-      PLATA: [0, 30.5],
-      ANARANJADO: [30.5, 60.3],
-      NEGRO: [60.3, 100]
-    },
-    "iphone-17-pro-max": {
-      PLATA: [0, 30.5],
-      ANARANJADO: [30.5, 60.3],
-      NEGRO: [60.3, 100]
-    }
-  };
-
-  function resolvePhoneFinish(rigKey, colorName) {
-    const modelMap = MODEL_COLOR_OVERRIDES[rigKey];
-    if (modelMap && modelMap[colorName]) return modelMap[colorName];
-    return COLOR_FINISH_MAP[colorName] || { hex: "#ECECEE", sheen: 0.04 };
-  }
-
-  function syncWhatsAppLink(scope, list, color) {
-    const waLink = scope ? scope.querySelector("[data-wa-link]") : null;
-    if (!waLink) return;
-    const model = waLink.dataset.baseModel || list.dataset.model || "iPhone";
-    const price = waLink.dataset.basePrice || "";
-    const msg = `Hola Velz Celulares, me interesa el ${model} en color ${color} (${price})`;
-    waLink.href = `https://wa.me/51930278973?text=${encodeURIComponent(msg)}`;
-  }
-
-  document.querySelectorAll("[data-interactive-colors]").forEach((list) => {
-    const scope = list.closest(".dual-half") || list.closest(".slide-section");
-    const phoneRig = scope ? scope.querySelector("[data-phone-rig]") : null;
-    const lineupRig = scope ? scope.querySelector("[data-lineup-rig]") : null;
-    const resetBtn = lineupRig ? lineupRig.querySelector("[data-lineup-reset]") : null;
-    const chips = Array.from(list.querySelectorAll(".color-chip"));
-
-    const applyColor = (colorName, isUserAction) => {
-      if (phoneRig) {
-        const rigKey = phoneRig.dataset.phoneRig || "";
-        const finish = resolvePhoneFinish(rigKey, colorName);
-        phoneRig.style.setProperty("--finish", finish.hex);
-        phoneRig.style.setProperty("--sheen", String(finish.sheen));
-        if (isUserAction && hasGSAP && !REDUCED_MOTION) {
-          gsap.fromTo(phoneRig, { scale: 0.985 }, { scale: 1, duration: 0.32, ease: "power2.out" });
-        }
-      }
-
-      if (lineupRig && isUserAction) {
-        const lineupKey = lineupRig.dataset.lineupRig || "";
-        const spot = LINEUP_SPOTS[lineupKey] && LINEUP_SPOTS[lineupKey][colorName];
-        if (spot) {
-          lineupRig.style.setProperty("--spot-x0", `${spot[0]}%`);
-          lineupRig.style.setProperty("--spot-x1", `${spot[1]}%`);
-          lineupRig.classList.add("is-spotlit");
-          lineupRig.classList.toggle("is-white-mode", Boolean(spot[2]));
-          if (hasGSAP && !REDUCED_MOTION) {
-            gsap.fromTo(lineupRig, { scale: 0.99 }, { scale: 1, duration: 0.3, ease: "power2.out" });
-          }
-        }
-      }
-
-      syncWhatsAppLink(scope, list, colorName);
-    };
-
-    if (resetBtn && lineupRig) {
-      resetBtn.addEventListener("click", () => {
-        lineupRig.classList.remove("is-spotlit", "is-white-mode");
-      });
-    }
-
-    // Apply initial selected state (solo phone finish & WA link)
-    const initialChip = chips.find((c) => c.classList.contains("is-selected")) || chips[0];
-    if (initialChip) {
-      applyColor(initialChip.dataset.color || "", false);
-    }
-
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const wasSelected = chip.classList.contains("is-selected");
-        if (lineupRig && wasSelected && lineupRig.classList.contains("is-spotlit")) {
-          lineupRig.classList.remove("is-spotlit", "is-white-mode");
-          return;
-        }
-
-        chips.forEach((c) => c.classList.remove("is-selected"));
-        chip.classList.add("is-selected");
-
-        if (hasGSAP && !REDUCED_MOTION) {
-          gsap.fromTo(chip, { scale: 0.96 }, { scale: 1, duration: 0.28, ease: "back.out(2)" });
-        }
-
-        applyColor(chip.dataset.color || "", true);
-      });
-    });
-  });
-
-  document.querySelectorAll("[data-capacity-group]").forEach((group) => {
-    const groupKey = group.dataset.capacityGroup;
-    const buttons = Array.from(group.querySelectorAll(".cap-btn"));
-    const targets = Array.from(document.querySelectorAll(`[data-capacity-target="${groupKey}"]`));
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const cap = btn.dataset.cap;
-        buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
-
-        targets.forEach((box) => {
-          const tiers = Array.from(box.querySelectorAll(".price-tier"));
-          tiers.forEach((tier) => {
-            const match = tier.dataset.tier === cap;
-            tier.classList.toggle("is-highlighted", match);
-            if (match && hasGSAP && !REDUCED_MOTION) {
-              gsap.fromTo(tier, { scale: 0.97 }, { scale: 1, duration: 0.28, ease: "power2.out" });
-            }
-          });
-        });
-      });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     6. Serie 17 Tabbed Spotlight
-     ------------------------------------------------------------------------ */
-  const s17Buttons = Array.from(document.querySelectorAll("[data-s17-model]"));
-  const s17Spot = document.getElementById("s17Spotlight");
-  const s17Badge = document.getElementById("s17SpotBadge");
-  const s17Name = document.getElementById("s17SpotName");
-  const s17Price = document.getElementById("s17SpotPrice");
-  const s17Specs = document.getElementById("s17SpotSpecs");
-  const s17Colors = document.getElementById("s17SpotColors");
-  const s17Img = document.getElementById("s17SpotImg");
-  const s17Rig = document.getElementById("s17Rig");
-  const s17Jump = document.getElementById("s17SpotJump");
-
-  s17Buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const modelKey = btn.dataset.s17Model;
-      const data = SERIE17_MODELS[modelKey];
-      if (!data) return;
-
-      s17Buttons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-
-      const applyData = () => {
-        if (s17Badge) s17Badge.textContent = data.badge;
-        if (s17Name) s17Name.textContent = data.name;
-        if (s17Price) s17Price.textContent = data.price;
-        if (s17Colors) s17Colors.textContent = data.colors;
-        if (s17Specs) {
-          s17Specs.innerHTML = data.specs.map((item) => `<li>${item}</li>`).join("");
-        }
-        if (s17Rig) {
-          s17Rig.classList.toggle("is-unmasked", modelKey !== "17");
-        }
-        if (s17Img) {
-          s17Img.src = data.img;
-          s17Img.alt = data.alt;
-          if (modelKey === "17") {
-            s17Img.width = 389;
-            s17Img.height = 680;
-          } else {
-            s17Img.width = 312;
-            s17Img.height = 349;
-          }
-        }
-        if (s17Jump) {
-          s17Jump.href = data.target;
-          s17Jump.dataset.scrollTo = data.target;
-        }
-      };
-
-      if (hasGSAP && !REDUCED_MOTION && s17Spot) {
-        gsap.to(s17Spot, {
-          opacity: 0.15,
-          y: 8,
-          duration: 0.16,
-          ease: "power1.in",
-          onComplete: () => {
-            applyData();
-            gsap.to(s17Spot, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" });
+  } else if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSeries(entry.target);
+            if (entry.target.dataset.series) preloadSeries(entry.target.dataset.series);
           }
         });
-      } else {
-        applyData();
-      }
-    });
-  });
+      },
+      { rootMargin: "-40% 0px -40% 0px" }
+    );
+    catalogSections.forEach((sec) => obs.observe(sec));
+  }
 
   /* ------------------------------------------------------------------------
-     7. Mobile Benefits Accordion (Desktop stays cleanly open in 3 columns)
+     Mobile Benefits Accordion & Direct Quote Form (#quickQuoteForm)
      ------------------------------------------------------------------------ */
   document.querySelectorAll(".benefit-col").forEach((col) => {
     const trigger = col.querySelector(".benefit-col__trigger");
@@ -737,61 +816,62 @@
 
     trigger.addEventListener("click", () => {
       if (window.innerWidth >= 768) return;
-      const isOpen = col.classList.toggle("is-open");
-      trigger.setAttribute("aria-expanded", String(isOpen));
-      if (icon) icon.textContent = isOpen ? "−" : "+";
+      const open = col.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(open));
+      if (icon) icon.textContent = open ? "−" : "+";
     });
   });
 
-  /* ------------------------------------------------------------------------
-     8. Quick Quote Selector (Section 16)
-     ------------------------------------------------------------------------ */
   const qqModel = document.getElementById("qqModel");
-  const qqCapacity = document.getElementById("qqCapacity");
+  const qqCap = document.getElementById("qqCapacity");
   const qqColor = document.getElementById("qqColor");
   const qqPrice = document.getElementById("qqPrice");
   const qqSubmit = document.getElementById("qqSubmit");
 
-  if (qqModel && qqCapacity && qqColor && qqPrice && qqSubmit) {
-    CATALOG_DATA.forEach((item) => {
+  if (qqModel && qqCap && qqColor && qqPrice && qqSubmit) {
+    Object.values(MODELS).forEach((m) => {
       const opt = document.createElement("option");
-      opt.value = item.id;
-      opt.textContent = item.name;
+      opt.value = m.id;
+      opt.textContent = m.name;
       qqModel.appendChild(opt);
     });
 
-    const updateQuoteDetails = (resetOptions) => {
-      const selected = CATALOG_DATA.find((m) => m.id === qqModel.value) || CATALOG_DATA[0];
+    const syncQuoteOptions = () => {
+      const m = MODELS[qqModel.value] || Object.values(MODELS)[0];
+      qqCap.innerHTML = "";
+      m.capacities.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.cap;
+        opt.dataset.price = c.price;
+        opt.textContent = `${c.cap} (${c.price})`;
+        qqCap.appendChild(opt);
+      });
 
-      if (resetOptions) {
-        qqCapacity.innerHTML = "";
-        selected.capacities.forEach((c) => {
-          const opt = document.createElement("option");
-          opt.value = c.cap;
-          opt.textContent = c.cap;
-          qqCapacity.appendChild(opt);
-        });
+      qqColor.innerHTML = "";
+      m.colors.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.key;
+        opt.textContent = c.label;
+        qqColor.appendChild(opt);
+      });
 
-        qqColor.innerHTML = "";
-        selected.colors.forEach((colorName) => {
-          const opt = document.createElement("option");
-          opt.value = colorName;
-          opt.textContent = colorName;
-          qqColor.appendChild(opt);
-        });
-      }
-
-      const capEntry = selected.capacities.find((c) => c.cap === qqCapacity.value) || selected.capacities[0];
-      const chosenColor = qqColor.value || selected.colors[0];
-      qqPrice.textContent = capEntry.price;
-
-      const msg = `Hola Velz Celulares, quiero consultar disponibilidad del ${selected.name} (${capEntry.cap}, color ${chosenColor}) a ${capEntry.price}.`;
-      qqSubmit.href = `https://wa.me/51930278973?text=${encodeURIComponent(msg)}`;
+      syncQuoteResult();
     };
 
-    qqModel.addEventListener("change", () => updateQuoteDetails(true));
-    qqCapacity.addEventListener("change", () => updateQuoteDetails(false));
-    qqColor.addEventListener("change", () => updateQuoteDetails(false));
-    updateQuoteDetails(true);
+    const syncQuoteResult = () => {
+      const m = MODELS[qqModel.value] || Object.values(MODELS)[0];
+      const capOpt = qqCap.selectedOptions[0];
+      const priceText = capOpt ? capOpt.dataset.price : m.capacities[0].price;
+      const capText = qqCap.value || m.capacities[0].cap;
+      const colorText = qqColor.value || m.colors[0].key;
+
+      qqPrice.textContent = priceText;
+      qqSubmit.href = buildWhatsAppHref(m.name, capText, colorText, priceText);
+    };
+
+    qqModel.addEventListener("change", syncQuoteOptions);
+    qqCap.addEventListener("change", syncQuoteResult);
+    qqColor.addEventListener("change", syncQuoteResult);
+    syncQuoteOptions();
   }
 })();
