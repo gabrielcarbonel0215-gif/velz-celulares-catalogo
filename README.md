@@ -1,16 +1,13 @@
 # VELZ CELULARES — Catálogo 2026
 
-Sitio web estático interactivo del **Catálogo 2026 de Velz Celulares (Equipos Importados)**, diseñado con fidelidad visual al diseño original de Canva y potenciado con animaciones fluidas a 60 fps mediante **GSAP + ScrollTrigger** y **Lenis**.
+Sitio web editorial estático e interactivo para el catálogo de **Velz Celulares (Equipos Importados 2026)**.
 
-## Estructura del proyecto
+## Estructura
+- `index.html`: Portada editorial (`100vh`), sección de equipos importados, showcase de 2 columnas por serie (`Serie 13` a `Serie 17`), beneficios de compra y cotizador directo.
+- `styles.css`: Sistema visual monocromo de alto contraste totalmente responsivo (`1366×768`, `1920×1080` y móvil) con soporte para `prefers-reduced-motion`.
+- `app.js`: Navegación suave con **Lenis + GSAP ScrollTrigger**, precarga inteligente de fotografías reales y selector interactivo de modelo, almacenamiento, acabado real y pedido por WhatsApp (`930 278 973`).
+- `assets/phones/`: 65 fotografías reales en PNG con fondo transparente por modelo y color.
+- `assets/velz-bear.svg` y `assets/tote-bag.svg`: Identidad gráfica oficial de Velz.
 
-- `index.html` — Estructura semántica de las 16 láminas del catálogo (desde la portada hasta la sección de beneficios y cotizador directo).
-- `styles.css` — Sistema tipográfico, paleta monocromática de alto contraste (`#FAFAFA`, `#DBDBDB`, `#1B1B1B`, `#000000`, `#49A2FF`), diseño responsivo y soporte para `prefers-reduced-motion`.
-- `app.js` — Desplazamiento suave con Lenis, transiciones con GSAP + ScrollTrigger, selector interactivo de colores y almacenamiento, comparador Serie 17, índice lateral/drawer y cotizador directo por WhatsApp.
-- `assets/` — Gráficos e imágenes optimizadas en formato SVG vectorial/WebP embebido.
-
-## Contacto
-
-- Teléfono / WhatsApp: **930 278 973**
-- TikTok: **VELZ.CELULARES**
-- Instagram: **VELZ.CELULARES**
+## Despliegue
+Publicado con **GitHub Pages** desde la rama `main`.
