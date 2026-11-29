@@ -156,7 +156,7 @@
       <div class="hero-cover__lower">
         <div class="hero-cover__horizon" aria-hidden="true"></div>
         <div class="hero-cover__phones" data-parallax="hero-phones">
-          <img src="assets/cover-phones.svg" alt="Tres iPhones en fundas MagSafe transparentes" class="hero-phones-img" width="678" height="720" />
+          <img src="assets/cover-phones.svg" alt="Tres iPhones en fundas MagSafe transparentes" class="hero-phones-img" width="620" height="740" />
         </div>
 
         <div class="container hero-cover__footer">
@@ -220,11 +220,11 @@
           <div class="colors-block" data-stagger-item>
             <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
             <ul class="color-swatch-list" role="list" data-interactive-colors data-model="IPHONE 13">
-              <li><button type="button" class="color-chip is-selected" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
               <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1F2024"></span>NEGRO</button></li>
               <li><button type="button" class="color-chip" data-color="ROJO"><span class="color-dot" style="--swatch:#B81D2B"></span>ROJO</button></li>
               <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#28678C"></span>AZUL</button></li>
-              <li><button type="button" class="color-chip" data-color="ROSADO"><span class="color-dot" style="--swatch:#F3CFD6"></span>ROSADO</button></li>
+              <li><button type="button" class="color-chip is-selected" data-color="ROSADO"><span class="color-dot" style="--swatch:#F3CFD6"></span>ROSADO</button></li>
             </ul>
           </div>
 
@@ -248,7 +248,11 @@
 
       <div class="velz-split__stage">
         <div class="velz-phone-float" data-parallax="phone">
-          <img src="assets/iphone-13.svg" alt="iPhone 13 frente y parte posterior en color rosado" width="370" height="680" />
+          <div class="phone-rig" data-phone-rig="iphone-13" style="--mask: url('assets/masks/iphone-13-mask.svg'); --finish: #F3D1DA; --sheen: 0;">
+            <img src="assets/iphone-13.svg" alt="iPhone 13 frente y parte posterior" class="phone-rig__base" width="338" height="652" />
+            <div class="phone-rig__tint" aria-hidden="true"></div>
+            <div class="phone-rig__sheen" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
@@ -317,11 +321,11 @@
               <div>
                 <h3 class="velz-kicker">COLORES</h3>
                 <ul class="color-swatch-list color-swatch-list--dark-ink" data-interactive-colors data-model="IPHONE 13 PRO">
-                  <li><button type="button" class="color-chip is-selected" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C1C1E"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C1C1E"></span>NEGRO</button></li>
                   <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F2F2F5"></span>BLANCO</button></li>
                   <li><button type="button" class="color-chip" data-color="DORADO"><span class="color-dot" style="--swatch:#D6BF93"></span>DORADO</button></li>
                   <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#7092B0"></span>AZUL</button></li>
-                  <li><button type="button" class="color-chip" data-color="GRAFITO"><span class="color-dot" style="--swatch:#535357"></span>GRAFITO</button></li>
+                  <li><button type="button" class="color-chip is-selected" data-color="GRAFITO"><span class="color-dot" style="--swatch:#535357"></span>GRAFITO</button></li>
                 </ul>
               </div>
             </div>
@@ -336,14 +340,22 @@
           </div>
 
           <div class="dual-half__media" data-parallax="phone">
-            <img src="assets/iphone-13-pro.svg" alt="iPhone 13 Pro Grafito" width="343" height="656" />
+            <div class="phone-rig" data-phone-rig="iphone-13-pro" style="--mask: url('assets/masks/iphone-13-pro-mask.svg'); --finish: #5B5D63; --sheen: 0.04;">
+              <img src="assets/iphone-13-pro.svg" alt="iPhone 13 Pro" class="phone-rig__base" width="336" height="649" />
+              <div class="phone-rig__tint" aria-hidden="true"></div>
+              <div class="phone-rig__sheen" aria-hidden="true"></div>
+            </div>
           </div>
         </article>
 
         <!-- Bottom / Right Half: Dark (#1B1B1B) — IPHONE 13 PRO MAX -->
         <article class="dual-half dual-half--dark" data-clip-reveal>
           <div class="dual-half__media" data-parallax="phone">
-            <img src="assets/iphone-13-pro-max.svg" alt="iPhone 13 Pro Max Azul Sierra" width="353" height="680" />
+            <div class="phone-rig" data-phone-rig="iphone-13-pro-max" style="--mask: url('assets/masks/iphone-13-pro-max-mask.svg'); --finish: #7599B8; --sheen: 0.02;">
+              <img src="assets/iphone-13-pro-max.svg" alt="iPhone 13 Pro Max" class="phone-rig__base" width="351" height="680" />
+              <div class="phone-rig__tint" aria-hidden="true"></div>
+              <div class="phone-rig__sheen" aria-hidden="true"></div>
+            </div>
           </div>
 
           <div class="dual-half__content">
@@ -362,10 +374,10 @@
               <div>
                 <h3 class="velz-kicker velz-kicker--light">COLORES</h3>
                 <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 13 PRO MAX">
-                  <li><button type="button" class="color-chip is-selected" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C1C1E"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C1C1E"></span>NEGRO</button></li>
                   <li><button type="button" class="color-chip" data-color="PLATA"><span class="color-dot" style="--swatch:#E5E6E8"></span>PLATA</button></li>
                   <li><button type="button" class="color-chip" data-color="DORADO"><span class="color-dot" style="--swatch:#D6BF93"></span>DORADO</button></li>
-                  <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#7092B0"></span>AZUL</button></li>
+                  <li><button type="button" class="color-chip is-selected" data-color="AZUL"><span class="color-dot" style="--swatch:#7092B0"></span>AZUL</button></li>
                   <li><button type="button" class="color-chip" data-color="GRAFITO"><span class="color-dot" style="--swatch:#535357"></span>GRAFITO</button></li>
                 </ul>
               </div>
@@ -407,7 +419,7 @@
 
       <div class="sticky-generation__slides">
         <!-- LÁMINA 05: IPHONE 14 (Solid #000000 / #FAFAFA) -->
-        <section id="slide-05" class="slide-section velz-split velz-split--onyx" data-slide="05" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14" data-s14-price="$1699 SOLES">
+        <section id="slide-05" class="slide-section velz-split velz-split--onyx velz-split--wide" data-slide="05" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14" data-s14-price="$1699 SOLES">
           <div class="velz-split__top">
             <div class="container velz-split__top-grid">
               <div class="colors-block">
@@ -439,7 +451,11 @@
 
           <div class="velz-split__stage">
             <div class="velz-phone-float velz-phone-float--wide" data-parallax="phone">
-              <img src="assets/iphone-14.svg" alt="Gama de colores iPhone 14" width="740" height="452" />
+              <div class="lineup-rig" data-lineup-rig="iphone-14" style="--img: url('assets/iphone-14.svg');">
+                <img src="assets/iphone-14.svg" alt="Gama de colores iPhone 14" class="lineup-rig__img" width="740" height="452" />
+                <div class="lineup-rig__dimmer" aria-hidden="true"></div>
+                <button type="button" class="lineup-rig__reset" data-lineup-reset aria-label="Ver todos los colores">Ver gama completa</button>
+              </div>
             </div>
           </div>
 
@@ -501,7 +517,11 @@
 
           <div class="velz-split__stage">
             <div class="velz-phone-float" data-parallax="phone">
-              <img src="assets/iphone-14-pro.svg" alt="iPhone 14 Pro Morado Oscuro" width="331" height="590" />
+              <div class="phone-rig" data-phone-rig="iphone-14-pro" style="--mask: url('assets/masks/iphone-14-pro-mask.svg'); --finish: #645972; --sheen: 0.03;">
+                <img src="assets/iphone-14-pro.svg" alt="iPhone 14 Pro" class="phone-rig__base" width="323" height="584" />
+                <div class="phone-rig__tint" aria-hidden="true"></div>
+                <div class="phone-rig__sheen" aria-hidden="true"></div>
+              </div>
             </div>
           </div>
 
@@ -535,7 +555,7 @@
         </section>
 
         <!-- LÁMINA 07: IPHONE 14 PRO MAX (#1B1B1B / #FAFAFA) -->
-        <section id="slide-07" class="slide-section velz-split velz-split--charcoal" data-slide="07" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14 PRO MAX" data-s14-price="128 GB $2550 · 256 GB $2650">
+        <section id="slide-07" class="slide-section velz-split velz-split--charcoal velz-split--wide" data-slide="07" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14 PRO MAX" data-s14-price="128 GB $2550 · 256 GB $2650">
           <div class="velz-split__top">
             <div class="container velz-split__top-grid">
               <div class="colors-block">
@@ -567,7 +587,11 @@
 
           <div class="velz-split__stage">
             <div class="velz-phone-float velz-phone-float--wide" data-parallax="phone">
-              <img src="assets/iphone-14-pro-max.svg" alt="iPhone 14 Pro Max en todos sus acabados" width="760" height="536" />
+              <div class="lineup-rig" data-lineup-rig="iphone-14-pro-max" style="--img: url('assets/iphone-14-pro-max.svg');">
+                <img src="assets/iphone-14-pro-max.svg" alt="iPhone 14 Pro Max en todos sus acabados" class="lineup-rig__img" width="760" height="536" />
+                <div class="lineup-rig__dimmer" aria-hidden="true"></div>
+                <button type="button" class="lineup-rig__reset" data-lineup-reset aria-label="Ver todos los colores">Ver gama completa</button>
+              </div>
             </div>
           </div>
 
@@ -605,7 +629,7 @@
     <!-- =====================================================================
          LÁMINA 08: IPHONE 15 (#000000 / #FAFAFA)
          ===================================================================== -->
-    <section id="slide-08" class="slide-section velz-split velz-split--onyx" data-slide="08" data-series="15" data-header-theme="dark">
+    <section id="slide-08" class="slide-section velz-split velz-split--onyx velz-split--wide" data-slide="08" data-series="15" data-header-theme="dark">
       <div class="velz-split__top">
         <div class="container velz-split__top-grid">
           <div class="colors-block">
@@ -637,7 +661,12 @@
 
       <div class="velz-split__stage">
         <div class="velz-phone-float velz-phone-float--wide" data-parallax="phone">
-          <img src="assets/iphone-15.svg" alt="Línea de colores iPhone 15" width="740" height="509" />
+          <div class="lineup-rig" data-lineup-rig="iphone-15" style="--img: url('assets/iphone-15.svg');">
+            <img src="assets/iphone-15.svg" alt="Línea de colores iPhone 15" class="lineup-rig__img" width="740" height="509" />
+            <div class="lineup-rig__whitewash" aria-hidden="true"></div>
+            <div class="lineup-rig__dimmer" aria-hidden="true"></div>
+            <button type="button" class="lineup-rig__reset" data-lineup-reset aria-label="Ver todos los colores">Ver gama completa</button>
+          </div>
         </div>
       </div>
 
@@ -675,9 +704,9 @@
           <div class="colors-block">
             <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
             <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 15 PRO">
-              <li><button type="button" class="color-chip is-selected" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
+              <li><button type="button" class="color-chip" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
               <li><button type="button" class="color-chip" data-color="TIT. AZUL"><span class="color-dot" style="--swatch:#37495E"></span>TIT. AZUL</button></li>
-              <li><button type="button" class="color-chip" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1ED"></span>TIT. BLANCO</button></li>
+              <li><button type="button" class="color-chip is-selected" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1ED"></span>TIT. BLANCO</button></li>
               <li><button type="button" class="color-chip" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#2B2C2F"></span>TIT. NEGRO</button></li>
             </ul>
           </div>
@@ -701,7 +730,11 @@
 
       <div class="velz-split__stage">
         <div class="velz-phone-float" data-parallax="phone">
-          <img src="assets/iphone-15-pro.svg" alt="iPhone 15 Pro Titanio Blanco" width="441" height="540" />
+          <div class="phone-rig" data-phone-rig="iphone-15-pro" style="--mask: url('assets/masks/iphone-15-pro-mask.svg'); --finish: #F5F5F2; --sheen: 0.08;">
+            <img src="assets/iphone-15-pro.svg" alt="iPhone 15 Pro" class="phone-rig__base" width="433" height="533" />
+            <div class="phone-rig__tint" aria-hidden="true"></div>
+            <div class="phone-rig__sheen" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
@@ -784,7 +817,11 @@
           <div class="deep-dark-slide__visual" data-parallax="phone">
             <!-- #49A2FF Titanium Blue decorative backdrop from Canva Slide 10 -->
             <div class="titanium-blue-shape" aria-hidden="true"></div>
-            <img src="assets/iphone-15-pro-max.svg" alt="iPhone 15 Pro Max Titanio Natural, Azul, Blanco y Negro" width="736" height="527" />
+            <div class="lineup-rig" data-lineup-rig="iphone-15-pro-max" style="--img: url('assets/iphone-15-pro-max.svg');">
+              <img src="assets/iphone-15-pro-max.svg" alt="iPhone 15 Pro Max Titanio Natural, Azul, Blanco y Negro" class="lineup-rig__img" width="736" height="527" />
+              <div class="lineup-rig__dimmer" aria-hidden="true"></div>
+              <button type="button" class="lineup-rig__reset" data-lineup-reset aria-label="Ver todos los colores">Ver gama completa</button>
+            </div>
           </div>
           <div class="deep-dark-slide__price">
             <h3 class="velz-kicker velz-kicker--dark">PRECIO:</h3>
@@ -831,7 +868,11 @@
 
       <div class="velz-split__stage">
         <div class="velz-phone-float" data-parallax="phone">
-          <img src="assets/iphone-16.svg" alt="iPhone 16 Ultramarino" width="361" height="680" />
+          <div class="phone-rig" data-phone-rig="iphone-16" style="--mask: url('assets/masks/iphone-16-mask.svg'); --finish: #6F80EC; --sheen: 0.02;">
+            <img src="assets/iphone-16.svg" alt="iPhone 16" class="phone-rig__base" width="357" height="680" />
+            <div class="phone-rig__tint" aria-hidden="true"></div>
+            <div class="phone-rig__sheen" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
@@ -901,10 +942,10 @@
               <div>
                 <h3 class="velz-kicker">COLORES</h3>
                 <ul class="color-swatch-list color-swatch-list--dark-ink" data-interactive-colors data-model="IPHONE 16 PRO">
-                  <li><button type="button" class="color-chip is-selected" data-color="TIT. DESIERTO"><span class="color-dot" style="--swatch:#C5A891"></span>TIT. DESIERTO</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. DESIERTO"><span class="color-dot" style="--swatch:#C5A891"></span>TIT. DESIERTO</button></li>
                   <li><button type="button" class="color-chip" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
                   <li><button type="button" class="color-chip" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1EE"></span>TIT. BLANCO</button></li>
-                  <li><button type="button" class="color-chip" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#262629"></span>TIT. NEGRO</button></li>
+                  <li><button type="button" class="color-chip is-selected" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#262629"></span>TIT. NEGRO</button></li>
                 </ul>
               </div>
             </div>
@@ -919,14 +960,22 @@
           </div>
 
           <div class="dual-half__media" data-parallax="phone">
-            <img src="assets/iphone-16-pro.svg" alt="iPhone 16 Pro Titanio Negro" width="393" height="580" />
+            <div class="phone-rig" data-phone-rig="iphone-16-pro" style="--mask: url('assets/masks/iphone-16-pro-mask.svg'); --finish: #2B2C30; --sheen: 0.05;">
+              <img src="assets/iphone-16-pro.svg" alt="iPhone 16 Pro" class="phone-rig__base" width="387" height="573" />
+              <div class="phone-rig__tint" aria-hidden="true"></div>
+              <div class="phone-rig__sheen" aria-hidden="true"></div>
+            </div>
           </div>
         </article>
 
         <!-- Dark Half (#1B1B1B): IPHONE 16 PRO MAX -->
         <article class="dual-half dual-half--dark" data-clip-reveal>
           <div class="dual-half__media" data-parallax="phone">
-            <img src="assets/iphone-16-pro-max.svg" alt="iPhone 16 Pro Max Titanio Natural" width="381" height="680" />
+            <div class="phone-rig" data-phone-rig="iphone-16-pro-max" style="--mask: url('assets/masks/iphone-16-pro-max-mask.svg'); --finish: #C2BCB2; --sheen: 0.02;">
+              <img src="assets/iphone-16-pro-max.svg" alt="iPhone 16 Pro Max" class="phone-rig__base" width="378" height="680" />
+              <div class="phone-rig__tint" aria-hidden="true"></div>
+              <div class="phone-rig__sheen" aria-hidden="true"></div>
+            </div>
           </div>
 
           <div class="dual-half__content">
@@ -945,8 +994,8 @@
               <div>
                 <h3 class="velz-kicker velz-kicker--light">COLORES</h3>
                 <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 16 PRO MAX">
-                  <li><button type="button" class="color-chip is-selected" data-color="TIT. DESIERTO"><span class="color-dot" style="--swatch:#C5A891"></span>TIT. DESIERTO</button></li>
-                  <li><button type="button" class="color-chip" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. DESIERTO"><span class="color-dot" style="--swatch:#C5A891"></span>TIT. DESIERTO</button></li>
+                  <li><button type="button" class="color-chip is-selected" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
                   <li><button type="button" class="color-chip" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1EE"></span>TIT. BLANCO</button></li>
                   <li><button type="button" class="color-chip" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#262629"></span>TIT. NEGRO</button></li>
                 </ul>
@@ -996,7 +1045,11 @@
             <a href="#slide-13" class="serie17-spotlight__jump" id="s17SpotJump" data-scroll-to="#slide-13">Ver ficha completa ↓</a>
           </div>
           <div class="serie17-spotlight__visual">
-            <img src="assets/iphone-17.svg" alt="Vista rápida Serie 17" id="s17SpotImg" width="392" height="680" />
+            <div class="phone-rig" id="s17Rig" data-phone-rig="iphone-17-spot" style="--mask: url('assets/masks/iphone-17-mask.svg'); --finish: #E8CFE6; --sheen: 0.04;">
+              <img src="assets/iphone-17.svg" alt="Vista rápida Serie 17" id="s17SpotImg" class="phone-rig__base" width="389" height="680" />
+              <div class="phone-rig__tint" aria-hidden="true"></div>
+              <div class="phone-rig__sheen" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1009,9 +1062,9 @@
           <div class="colors-block">
             <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
             <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 17">
-              <li><button type="button" class="color-chip is-selected" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
               <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1F2024"></span>NEGRO</button></li>
-              <li><button type="button" class="color-chip" data-color="ROSADO"><span class="color-dot" style="--swatch:#E5CFE8"></span>ROSADO</button></li>
+              <li><button type="button" class="color-chip is-selected" data-color="ROSADO"><span class="color-dot" style="--swatch:#E5CFE8"></span>ROSADO</button></li>
               <li><button type="button" class="color-chip" data-color="VERDE"><span class="color-dot" style="--swatch:#98C7B4"></span>VERDE</button></li>
               <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#7EA7D9"></span>AZUL</button></li>
             </ul>
@@ -1036,7 +1089,11 @@
 
       <div class="velz-split__stage velz-split__stage--with-badge">
         <div class="velz-phone-float" data-parallax="phone">
-          <img src="assets/iphone-17.svg" alt="iPhone 17 Lavanda" width="392" height="680" />
+          <div class="phone-rig" data-phone-rig="iphone-17" style="--mask: url('assets/masks/iphone-17-mask.svg'); --finish: #E8CFE6; --sheen: 0.04;">
+            <img src="assets/iphone-17.svg" alt="iPhone 17" class="phone-rig__base" width="389" height="680" />
+            <div class="phone-rig__tint" aria-hidden="true"></div>
+            <div class="phone-rig__sheen" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="camera-48mp-badge" data-stagger-item>
           <span class="camera-48mp-badge__big">48MP</span>
@@ -1101,7 +1158,11 @@
 
       <div class="velz-split__stage velz-split__stage--with-badge">
         <div class="velz-phone-float velz-phone-float--compact" data-parallax="phone">
-          <img src="assets/iphone-17-pro.svg" alt="iPhone 17 Pro Plata, Anaranjado y Negro" width="312" height="349" />
+          <div class="lineup-rig" data-lineup-rig="iphone-17-pro" style="--img: url('assets/iphone-17-pro.svg');">
+            <img src="assets/iphone-17-pro.svg" alt="iPhone 17 Pro Plata, Anaranjado y Negro" class="lineup-rig__img" width="312" height="349" />
+            <div class="lineup-rig__dimmer" aria-hidden="true"></div>
+            <button type="button" class="lineup-rig__reset" data-lineup-reset aria-label="Ver todos los colores">Ver gama completa</button>
+          </div>
         </div>
         <div class="camera-48mp-badge" data-stagger-item>
           <span class="camera-48mp-badge__big">48MP</span>
@@ -1166,7 +1227,11 @@
 
       <div class="velz-split__stage velz-split__stage--with-badge">
         <div class="velz-phone-float velz-phone-float--compact" data-parallax="phone">
-          <img src="assets/iphone-17-pro.svg" alt="iPhone 17 Pro Max Plata, Anaranjado y Negro" width="312" height="349" />
+          <div class="lineup-rig" data-lineup-rig="iphone-17-pro-max" style="--img: url('assets/iphone-17-pro.svg');">
+            <img src="assets/iphone-17-pro.svg" alt="iPhone 17 Pro Max Plata, Anaranjado y Negro" class="lineup-rig__img" width="312" height="349" />
+            <div class="lineup-rig__dimmer" aria-hidden="true"></div>
+            <button type="button" class="lineup-rig__reset" data-lineup-reset aria-label="Ver todos los colores">Ver gama completa</button>
+          </div>
         </div>
         <div class="camera-48mp-badge" data-stagger-item>
           <span class="camera-48mp-badge__big">48MP</span>

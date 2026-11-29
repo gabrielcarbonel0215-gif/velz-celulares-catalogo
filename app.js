@@ -471,12 +471,155 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Interactive Color Swatches & Capacity Price Toggles
+     5. Interactive Color Swatches (Real Body Recoloring & Lineup Spotlight)
      ------------------------------------------------------------------------ */
+  const COLOR_FINISH_MAP = {
+    BLANCO: { hex: "#F7F7F5", sheen: 0.08 },
+    PLATA: { hex: "#EFEFF2", sheen: 0.08 },
+    NEGRO: { hex: "#23252A", sheen: 0.06 },
+    GRAFITO: { hex: "#5B5D63", sheen: 0.05 },
+    ROJO: { hex: "#C81E2E", sheen: 0.02 },
+    AZUL: { hex: "#296B91", sheen: 0.02 },
+    CELESTE: { hex: "#CBE0EE", sheen: 0.04 },
+    ROSADO: { hex: "#F3D1DA", sheen: 0.02 },
+    DORADO: { hex: "#DFC697", sheen: 0.03 },
+    ORO: { hex: "#E2CE9F", sheen: 0.03 },
+    MORADO: { hex: "#625670", sheen: 0.04 },
+    VERDE: { hex: "#8FCECA", sheen: 0.02 },
+    NATURAL: { hex: "#C2BCB2", sheen: 0.03 },
+    "TIT. NATURAL": { hex: "#C2BCB2", sheen: 0.03 },
+    "TIT. AZUL": { hex: "#3E526A", sheen: 0.04 },
+    "TIT. BLANCO": { hex: "#F4F4F0", sheen: 0.08 },
+    "TIT. NEGRO": { hex: "#2D2E32", sheen: 0.06 },
+    "TIT. DESIERTO": { hex: "#D0B199", sheen: 0.03 },
+    ANARANJADO: { hex: "#E97A35", sheen: 0.02 }
+  };
+
+  const MODEL_COLOR_OVERRIDES = {
+    "iphone-13-pro": { AZUL: { hex: "#769AB9", sheen: 0.02 } },
+    "iphone-13-pro-max": { AZUL: { hex: "#769AB9", sheen: 0.02 } },
+    "iphone-16": {
+      MORADO: { hex: "#6E7FEB", sheen: 0.02 },
+      ROSADO: { hex: "#F2A7D4", sheen: 0.02 },
+      BLANCO: { hex: "#F6F6F8", sheen: 0.08 },
+      NEGRO: { hex: "#24262B", sheen: 0.06 }
+    },
+    "iphone-16-pro": { "TIT. NEGRO": { hex: "#2B2C30", sheen: 0.06 } },
+    "iphone-16-pro-max": { "TIT. NEGRO": { hex: "#2B2C30", sheen: 0.06 } },
+    "iphone-17": {
+      ROSADO: { hex: "#E8CFE6", sheen: 0.04 },
+      VERDE: { hex: "#9AD0BA", sheen: 0.02 },
+      AZUL: { hex: "#87B0E0", sheen: 0.02 }
+    }
+  };
+
+  const LINEUP_SPOTS = {
+    "iphone-14": {
+      NEGRO: [0, 13.4],
+      BLANCO: [13.4, 26.3],
+      ROJO: [26.3, 39.4],
+      AZUL: [39.4, 52.3]
+    },
+    "iphone-14-pro-max": {
+      NEGRO: [0, 18.8],
+      PLATA: [18.8, 39.7],
+      DORADO: [39.7, 58.7],
+      MORADO: [58.7, 100]
+    },
+    "iphone-15": {
+      NEGRO: [0, 15.4],
+      CELESTE: [15.4, 32.7],
+      BLANCO: [15.4, 32.7, true],
+      ROSADO: [62.9, 100]
+    },
+    "iphone-15-pro-max": {
+      NEGRO: [0, 19.0],
+      BLANCO: [19.0, 37.7],
+      AZUL: [37.7, 56.6],
+      NATURAL: [56.6, 100]
+    },
+    "iphone-17-pro": {
+      PLATA: [0, 30.5],
+      ANARANJADO: [30.5, 60.3],
+      NEGRO: [60.3, 100]
+    },
+    "iphone-17-pro-max": {
+      PLATA: [0, 30.5],
+      ANARANJADO: [30.5, 60.3],
+      NEGRO: [60.3, 100]
+    }
+  };
+
+  function resolvePhoneFinish(rigKey, colorName) {
+    const modelMap = MODEL_COLOR_OVERRIDES[rigKey];
+    if (modelMap && modelMap[colorName]) return modelMap[colorName];
+    return COLOR_FINISH_MAP[colorName] || { hex: "#ECECEE", sheen: 0.04 };
+  }
+
+  function syncWhatsAppLink(scope, list, color) {
+    const waLink = scope ? scope.querySelector("[data-wa-link]") : null;
+    if (!waLink) return;
+    const model = waLink.dataset.baseModel || list.dataset.model || "iPhone";
+    const price = waLink.dataset.basePrice || "";
+    const msg = `Hola Velz Celulares, me interesa el ${model} en color ${color} (${price})`;
+    waLink.href = `https://wa.me/51930278973?text=${encodeURIComponent(msg)}`;
+  }
+
   document.querySelectorAll("[data-interactive-colors]").forEach((list) => {
+    const scope = list.closest(".dual-half") || list.closest(".slide-section");
+    const phoneRig = scope ? scope.querySelector("[data-phone-rig]") : null;
+    const lineupRig = scope ? scope.querySelector("[data-lineup-rig]") : null;
+    const resetBtn = lineupRig ? lineupRig.querySelector("[data-lineup-reset]") : null;
     const chips = Array.from(list.querySelectorAll(".color-chip"));
+
+    const applyColor = (colorName, isUserAction) => {
+      if (phoneRig) {
+        const rigKey = phoneRig.dataset.phoneRig || "";
+        const finish = resolvePhoneFinish(rigKey, colorName);
+        phoneRig.style.setProperty("--finish", finish.hex);
+        phoneRig.style.setProperty("--sheen", String(finish.sheen));
+        if (isUserAction && hasGSAP && !REDUCED_MOTION) {
+          gsap.fromTo(phoneRig, { scale: 0.985 }, { scale: 1, duration: 0.32, ease: "power2.out" });
+        }
+      }
+
+      if (lineupRig && isUserAction) {
+        const lineupKey = lineupRig.dataset.lineupRig || "";
+        const spot = LINEUP_SPOTS[lineupKey] && LINEUP_SPOTS[lineupKey][colorName];
+        if (spot) {
+          lineupRig.style.setProperty("--spot-x0", `${spot[0]}%`);
+          lineupRig.style.setProperty("--spot-x1", `${spot[1]}%`);
+          lineupRig.classList.add("is-spotlit");
+          lineupRig.classList.toggle("is-white-mode", Boolean(spot[2]));
+          if (hasGSAP && !REDUCED_MOTION) {
+            gsap.fromTo(lineupRig, { scale: 0.99 }, { scale: 1, duration: 0.3, ease: "power2.out" });
+          }
+        }
+      }
+
+      syncWhatsAppLink(scope, list, colorName);
+    };
+
+    if (resetBtn && lineupRig) {
+      resetBtn.addEventListener("click", () => {
+        lineupRig.classList.remove("is-spotlit", "is-white-mode");
+      });
+    }
+
+    // Apply initial selected state (solo phone finish & WA link)
+    const initialChip = chips.find((c) => c.classList.contains("is-selected")) || chips[0];
+    if (initialChip) {
+      applyColor(initialChip.dataset.color || "", false);
+    }
+
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
+        const wasSelected = chip.classList.contains("is-selected");
+        if (lineupRig && wasSelected && lineupRig.classList.contains("is-spotlit")) {
+          lineupRig.classList.remove("is-spotlit", "is-white-mode");
+          return;
+        }
+
         chips.forEach((c) => c.classList.remove("is-selected"));
         chip.classList.add("is-selected");
 
@@ -484,18 +627,7 @@
           gsap.fromTo(chip, { scale: 0.96 }, { scale: 1, duration: 0.28, ease: "back.out(2)" });
         }
 
-        // Update WhatsApp CTA if present in the same section
-        const section = list.closest(".slide-section");
-        if (section) {
-          const waLink = section.querySelector("[data-wa-link]");
-          if (waLink) {
-            const model = waLink.dataset.baseModel || list.dataset.model || "iPhone";
-            const price = waLink.dataset.basePrice || "";
-            const color = chip.dataset.color || "";
-            const msg = `Hola Velz Celulares, me interesa el ${model} en color ${color} (${price})`;
-            waLink.href = `https://wa.me/51930278973?text=${encodeURIComponent(msg)}`;
-          }
-        }
+        applyColor(chip.dataset.color || "", true);
       });
     });
   });
@@ -535,11 +667,13 @@
   const s17Specs = document.getElementById("s17SpotSpecs");
   const s17Colors = document.getElementById("s17SpotColors");
   const s17Img = document.getElementById("s17SpotImg");
+  const s17Rig = document.getElementById("s17Rig");
   const s17Jump = document.getElementById("s17SpotJump");
 
   s17Buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const data = SERIE17_MODELS[btn.dataset.s17Model];
+      const modelKey = btn.dataset.s17Model;
+      const data = SERIE17_MODELS[modelKey];
       if (!data) return;
 
       s17Buttons.forEach((b) => {
@@ -556,9 +690,19 @@
         if (s17Specs) {
           s17Specs.innerHTML = data.specs.map((item) => `<li>${item}</li>`).join("");
         }
+        if (s17Rig) {
+          s17Rig.classList.toggle("is-unmasked", modelKey !== "17");
+        }
         if (s17Img) {
           s17Img.src = data.img;
           s17Img.alt = data.alt;
+          if (modelKey === "17") {
+            s17Img.width = 389;
+            s17Img.height = 680;
+          } else {
+            s17Img.width = 312;
+            s17Img.height = 349;
+          }
         }
         if (s17Jump) {
           s17Jump.href = data.target;

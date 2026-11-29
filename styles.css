@@ -816,8 +816,8 @@ body[data-theme="dark"] .top-progress__fill {
 .hero-cover__upper {
   position: relative;
   z-index: 2;
-  padding-top: 0.45rem;
-  padding-bottom: clamp(1.85rem, 3.6vw, 2.75rem);
+  padding-top: 0.35rem;
+  padding-bottom: clamp(1.75rem, 3.8vh, 2.6rem);
   background: var(--alabaster);
 }
 
@@ -863,7 +863,7 @@ body[data-theme="dark"] .top-progress__fill {
 }
 
 .crest-bear {
-  width: clamp(118px, 14vw, 146px);
+  width: clamp(104px, min(13vw, 15.5vh), 144px);
   height: auto;
   z-index: 1;
 }
@@ -878,11 +878,11 @@ body[data-theme="dark"] .top-progress__fill {
 }
 
 .hero-word-velz {
-  font-size: clamp(3.25rem, 7.8vw, 5.4rem);
+  font-size: clamp(2.9rem, min(7.4vw, 9.2vh), 5.3rem);
 }
 
 .hero-word-celulares {
-  font-size: clamp(1.95rem, 4.6vw, 3.25rem);
+  font-size: clamp(1.75rem, min(4.3vw, 5.5vh), 3.15rem);
   letter-spacing: 0.01em;
 }
 
@@ -908,13 +908,20 @@ body[data-theme="dark"] .top-progress__fill {
 .hero-cover__phones {
   position: relative;
   z-index: 3;
-  margin: -1.75rem auto 0.35rem;
-  width: min(300px, 68vw);
+  margin: clamp(-1.5rem, -2vh, -0.95rem) auto 0.25rem;
+  width: fit-content;
+  max-width: 78vw;
+  display: flex;
+  justify-content: center;
   will-change: transform;
 }
 
 .hero-phones-img {
-  width: 100%;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(290px, 68vw);
+  max-height: clamp(205px, 34vh, 335px);
   filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.22));
 }
 
@@ -1080,6 +1087,7 @@ body[data-theme="dark"] .top-progress__fill {
   position: relative;
   display: flex;
   flex-direction: column;
+  --stage-overlap: 3.4rem;
 }
 
 .velz-split--charcoal .velz-split__top {
@@ -1092,10 +1100,12 @@ body[data-theme="dark"] .top-progress__fill {
 
 .velz-split__top {
   color: var(--alabaster);
-  padding: clamp(2.4rem, 5vw, 3.8rem) 0 clamp(7.4rem, 13vw, 10rem);
+  padding: clamp(1.5rem, 3.2vw, 2.2rem) 0 clamp(4.2rem, 7.5vw, 5.2rem);
 }
 
 .velz-split__top-grid {
+  position: relative;
+  z-index: 5;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1140,36 +1150,198 @@ body[data-theme="dark"] .top-progress__fill {
 .velz-split__stage {
   position: relative;
   z-index: 4;
-  background: linear-gradient(to bottom, transparent 48%, var(--alabaster) 48%);
-  margin-top: clamp(-5.2rem, -8.8vw, -7.8rem);
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent var(--stage-overlap), var(--alabaster) var(--stage-overlap));
+  margin-top: calc(var(--stage-overlap) * -1);
   padding: 0 1.25rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  gap: clamp(0.85rem, 2.2vw, 1.8rem);
+}
+
+.velz-split__stage > * {
+  pointer-events: auto;
 }
 
 .velz-split--charcoal .velz-split__stage,
 .velz-split--onyx .velz-split__stage {
-  background: linear-gradient(to bottom, transparent 48%, var(--alabaster) 48%);
+  background: linear-gradient(to bottom, transparent var(--stage-overlap), var(--alabaster) var(--stage-overlap));
 }
 
 .velz-phone-float {
-  width: min(295px, 66vw);
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
   will-change: transform;
 }
 
-.velz-phone-float--wide {
-  width: min(470px, 86vw);
+.velz-phone-float .phone-rig__base {
+  max-height: clamp(235px, 40vh, 330px);
+  max-width: min(280px, 66vw);
 }
 
-.velz-phone-float--compact {
-  width: min(290px, 70vw);
+.velz-phone-float--wide .lineup-rig__img {
+  max-height: clamp(190px, 28vh, 260px);
+  max-width: min(440px, 86vw);
 }
 
-.velz-phone-float img {
-  width: 100%;
-  filter: drop-shadow(0 28px 38px rgba(0, 0, 0, 0.24));
+.velz-phone-float--compact .lineup-rig__img {
+  max-height: clamp(220px, 34vh, 305px);
+  max-width: min(280px, 68vw);
+}
+
+/* Interactive real-color and multi-phone lineup rigs */
+.phone-rig,
+.lineup-rig {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.phone-rig {
+  filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.26));
+}
+
+.lineup-rig {
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.25));
+}
+
+.phone-rig__base,
+.lineup-rig__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.phone-rig__tint,
+.phone-rig__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+}
+
+.phone-rig__tint {
+  background-color: var(--finish, transparent);
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
+
+.phone-rig__sheen {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 62%);
+  mix-blend-mode: screen;
+  opacity: var(--sheen, 0);
+}
+
+.phone-rig.is-unmasked .phone-rig__tint,
+.phone-rig.is-unmasked .phone-rig__sheen {
+  opacity: 0;
+}
+
+.lineup-rig__img {
+  transition: filter 0.35s var(--ease-out);
+}
+
+.lineup-rig__whitewash,
+.lineup-rig__dimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--img);
+  mask-image: var(--img);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  opacity: 0;
+  transition: opacity 0.32s var(--ease-out);
+}
+
+.lineup-rig__whitewash {
+  background: linear-gradient(
+    90deg,
+    transparent calc(var(--spot-x0, 15.4%) - 1%),
+    rgba(246, 246, 248, 0.96) calc(var(--spot-x0, 15.4%) + 1%),
+    rgba(246, 246, 248, 0.96) calc(var(--spot-x1, 32.7%) - 1%),
+    transparent calc(var(--spot-x1, 32.7%) + 1%)
+  );
+  mix-blend-mode: color;
+}
+
+.lineup-rig.is-white-mode .lineup-rig__whitewash {
+  opacity: 1;
+}
+
+.lineup-rig__dimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 15, 0.72) 0%,
+    rgba(12, 12, 15, 0.72) calc(var(--spot-x0, 0%) - 1.5%),
+    transparent calc(var(--spot-x0, 0%) + 1.5%),
+    transparent calc(var(--spot-x1, 100%) - 1.5%),
+    rgba(12, 12, 15, 0.72) calc(var(--spot-x1, 100%) + 1.5%),
+    rgba(12, 12, 15, 0.72) 100%
+  );
+}
+
+.lineup-rig.is-spotlit .lineup-rig__dimmer {
+  opacity: 1;
+}
+
+.lineup-rig.is-spotlit .lineup-rig__img {
+  filter: contrast(1.04) saturate(1.08);
+}
+
+.lineup-rig__reset {
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 5;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 27, 27, 0.24);
+  background: rgba(250, 250, 250, 0.95);
+  color: var(--onyx);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+}
+
+.lineup-rig.is-spotlit .lineup-rig__reset {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.lineup-rig__reset:hover {
+  background: var(--onyx);
+  color: var(--alabaster);
 }
 
 .velz-split__stage--with-badge {
@@ -1211,15 +1383,15 @@ body[data-theme="dark"] .top-progress__fill {
 .velz-split__bottom {
   background: var(--alabaster);
   color: var(--charcoal);
-  padding: 1.5rem 0 clamp(3.2rem, 6vw, 4.8rem);
+  padding: 1rem 0 clamp(1.6rem, 3.6vh, 2.5rem);
   border-bottom: 1px solid var(--hairline-dark);
 }
 
 .velz-model-title {
-  margin: 0 0 1.4rem;
+  margin: 0 0 0.75rem;
   text-align: center;
   font-family: var(--font-impact);
-  font-size: clamp(3rem, 8.6vw, 5.9rem);
+  font-size: clamp(2.5rem, 6vw, 4.35rem);
   line-height: 0.94;
   letter-spacing: 0.01em;
   color: var(--charcoal);
@@ -1228,8 +1400,8 @@ body[data-theme="dark"] .top-progress__fill {
 .velz-spec-price-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.85rem;
-  padding-top: 1.35rem;
+  gap: 1.25rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--hairline-dark);
 }
 
@@ -1325,11 +1497,11 @@ body[data-theme="dark"] .top-progress__fill {
 }
 
 .dual-half {
-  padding: clamp(2.4rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(1.8rem, 3.6vh, 2.8rem) clamp(1.25rem, 3.5vw, 3rem);
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: 1.65rem;
 }
 
 .dual-half--light {
@@ -1371,9 +1543,9 @@ body[data-theme="dark"] .top-progress__fill {
   justify-content: center;
 }
 
-.dual-half__media img {
-  width: min(260px, 65vw);
-  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.25));
+.dual-half__media .phone-rig__base {
+  max-height: clamp(235px, 42vh, 345px);
+  max-width: min(260px, 65vw);
 }
 
 /* ==========================================================================
@@ -1472,9 +1644,11 @@ body[data-theme="dark"] .top-progress__fill {
    ========================================================================== */
 
 .deep-dark-slide__upper {
+  position: relative;
+  z-index: 5;
   background: var(--charcoal);
   color: var(--alabaster);
-  padding: clamp(2.8rem, 5.5vw, 4.4rem) 0 clamp(3.5rem, 6.5vw, 5rem);
+  padding: clamp(1.8rem, 3.8vh, 2.8rem) 0 clamp(3.6rem, 6.5vh, 4.8rem);
 }
 
 .deep-dark-slide__topbar {
@@ -1505,7 +1679,7 @@ body[data-theme="dark"] .top-progress__fill {
 .deep-dark-slide__lower {
   background: var(--alabaster);
   color: var(--charcoal);
-  padding: 2rem 0 clamp(3rem, 6vw, 4.5rem);
+  padding: 1.25rem 0 clamp(2rem, 4vh, 3rem);
   border-bottom: 1px solid var(--hairline-dark);
 }
 
@@ -1513,14 +1687,19 @@ body[data-theme="dark"] .top-progress__fill {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .deep-dark-slide__visual {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: -3.2rem;
+  margin-top: -3.6rem;
+  pointer-events: none;
+}
+
+.deep-dark-slide__visual > * {
+  pointer-events: auto;
 }
 
 .titanium-blue-shape {
@@ -1535,11 +1714,14 @@ body[data-theme="dark"] .top-progress__fill {
   z-index: 0;
 }
 
-.deep-dark-slide__visual img {
+.deep-dark-slide__visual .lineup-rig {
   position: relative;
   z-index: 1;
-  width: min(460px, 88vw);
-  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.28));
+}
+
+.deep-dark-slide__visual .lineup-rig__img {
+  max-height: clamp(205px, 31vh, 275px);
+  max-width: min(440px, 86vw);
 }
 
 .deep-dark-slide__price {
@@ -1682,11 +1864,13 @@ body[data-theme="dark"] .top-progress__fill {
   justify-content: center;
 }
 
-.serie17-spotlight__visual img {
-  width: min(260px, 66vw);
-  max-height: 320px;
-  object-fit: contain;
+.serie17-spotlight__visual .phone-rig {
   filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55));
+}
+
+.serie17-spotlight__visual .phone-rig__base {
+  max-height: clamp(220px, 34vh, 305px);
+  max-width: min(290px, 68vw);
 }
 
 /* ==========================================================================
@@ -1959,6 +2143,22 @@ body[data-theme="dark"] .top-progress__fill {
     display: inline-flex;
   }
 
+  .velz-split {
+    --stage-overlap: clamp(6rem, 13vh, 8.2rem);
+  }
+
+  .velz-split--wide {
+    --stage-overlap: clamp(4.2rem, 8.5vh, 6rem);
+  }
+
+  .velz-split__top {
+    padding: clamp(1.1rem, 2.2vh, 1.65rem) 0 clamp(3.4rem, 6vh, 4.4rem);
+  }
+
+  .velz-split--wide .velz-split__top {
+    padding-bottom: clamp(4.6rem, 8.2vh, 6.2rem);
+  }
+
   .velz-spec-price-grid {
     grid-template-columns: 1.2fr 0.9fr;
     align-items: start;
@@ -2045,6 +2245,20 @@ body[data-theme="dark"] .top-progress__fill {
 
   .sticky-generation__slides .velz-model-title {
     font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .velz-split {
+    --stage-overlap: clamp(8.4rem, 18.8vh, 11.4rem);
+  }
+
+  .velz-split--wide {
+    --stage-overlap: clamp(4.6rem, 9vh, 6.5rem);
+  }
+
+  .sticky-generation__slides .velz-split:not(.velz-split--wide) {
+    --stage-overlap: clamp(7rem, 15vh, 9.6rem);
   }
 }
 
