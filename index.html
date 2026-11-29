@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELZ CELULARES — Catálogo 2026 | Equipos Importados</title>
+  <meta name="description" content="Catálogo 2026 de Velz Celulares: equipos iPhone importados liberados de fábrica con boleta de compra estadounidense y eSIM. Desde iPhone 13 hasta iPhone 17 Pro Max." />
+  <link rel="icon" type="image/svg+xml" href="assets/velz-bear.svg" />
+
+  <!-- Google Fonts matching Canva design typography: Stazin->Bodoni Moda, Anton, Contrail One, Bebas Neue, Open Sauce->Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Contrail+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top global scroll progress bar -->
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress__fill" id="topProgressFill"></div>
+  </div>
+
+  <!-- Fixed Navigation Header -->
+  <header class="site-header" id="siteHeader" data-theme="light">
+    <div class="site-header__inner">
+      <a href="#slide-01" class="brand-lockup" data-scroll-to="#slide-01" aria-label="Velz Celulares Inicio">
+        <img id="headerBearImg" src="assets/velz-bear.svg" alt="Velz Celulares logo" class="brand-lockup__bear" width="36" height="36" />
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">VELZ</span>
+          <span class="brand-lockup__sub">CATÁLOGO 2026</span>
+        </span>
+      </a>
+
+      <nav class="series-nav" aria-label="Navegación por series">
+        <a href="#slide-01" class="series-nav__link is-active" data-scroll-to="#slide-01" data-series="portada">Portada</a>
+        <a href="#slide-02" class="series-nav__link" data-scroll-to="#slide-02" data-series="importados">Importados</a>
+        <a href="#slide-03" class="series-nav__link" data-scroll-to="#slide-03" data-series="13">Serie 13</a>
+        <a href="#slide-05" class="series-nav__link" data-scroll-to="#slide-05" data-series="14">Serie 14</a>
+        <a href="#slide-08" class="series-nav__link" data-scroll-to="#slide-08" data-series="15">Serie 15</a>
+        <a href="#slide-11" class="series-nav__link" data-scroll-to="#slide-11" data-series="16">Serie 16</a>
+        <a href="#slide-13" class="series-nav__link" data-scroll-to="#slide-13" data-series="17">Serie 17</a>
+        <a href="#slide-16" class="series-nav__link" data-scroll-to="#slide-16" data-series="beneficios">Beneficios</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="slide-counter" id="headerSlideCounter" aria-live="polite">01 / 16</span>
+        <a href="tel:+51930278973" class="header-phone" aria-label="Llamar al 930 278 973">
+          <span class="phone-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+          </span>
+          <span>930 278 973</span>
+        </a>
+        <button type="button" class="index-toggle" id="indexToggle" aria-expanded="false" aria-controls="slideIndexDrawer" aria-label="Abrir índice de láminas">
+          <span>Índice</span>
+          <span class="index-toggle__num">16</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fixed Right Vertical Slide Indicator (Desktop) -->
+  <aside class="slide-rail" id="slideRail" aria-label="Progreso por lámina">
+    <div class="slide-rail__track" aria-hidden="true">
+      <div class="slide-rail__progress" id="railProgress"></div>
+    </div>
+    <ol class="slide-rail__dots" id="railDots">
+      <!-- Populated cleanly in HTML for accessibility + JS binding -->
+      <li><button type="button" class="rail-dot is-active" data-target="#slide-01" data-label="01 · Portada"><span class="rail-dot__tip">01 · Portada</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-02" data-label="02 · Equipos Importados"><span class="rail-dot__tip">02 · Equipos Importados</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-03" data-label="03 · iPhone 13"><span class="rail-dot__tip">03 · iPhone 13</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-04" data-label="04 · iPhone 13 Pro / Max"><span class="rail-dot__tip">04 · 13 Pro / Pro Max</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-05" data-label="05 · iPhone 14"><span class="rail-dot__tip">05 · iPhone 14</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-06" data-label="06 · iPhone 14 Pro"><span class="rail-dot__tip">06 · iPhone 14 Pro</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-07" data-label="07 · iPhone 14 Pro Max"><span class="rail-dot__tip">07 · iPhone 14 Pro Max</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-08" data-label="08 · iPhone 15"><span class="rail-dot__tip">08 · iPhone 15</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-09" data-label="09 · iPhone 15 Pro"><span class="rail-dot__tip">09 · iPhone 15 Pro</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-10" data-label="10 · iPhone 15 Pro Max"><span class="rail-dot__tip">10 · iPhone 15 Pro Max</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-11" data-label="11 · iPhone 16"><span class="rail-dot__tip">11 · iPhone 16</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-12" data-label="12 · iPhone 16 Pro / Max"><span class="rail-dot__tip">12 · 16 Pro / Pro Max</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-13" data-label="13 · iPhone 17"><span class="rail-dot__tip">13 · iPhone 17</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-14" data-label="14 · iPhone 17 Pro"><span class="rail-dot__tip">14 · iPhone 17 Pro</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-15" data-label="15 · iPhone 17 Pro Max"><span class="rail-dot__tip">15 · iPhone 17 Pro Max</span></button></li>
+      <li><button type="button" class="rail-dot" data-target="#slide-16" data-label="16 · Beneficios y Contacto"><span class="rail-dot__tip">16 · Beneficios</span></button></li>
+    </ol>
+  </aside>
+
+  <!-- Slide Index Drawer (Quick Jump Across All 16 Slides) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="index-drawer" id="slideIndexDrawer" aria-label="Índice completo del catálogo" aria-hidden="true">
+    <div class="index-drawer__head">
+      <div>
+        <p class="index-drawer__kicker">ÍNDICE DE LÁMINAS</p>
+        <h2 class="index-drawer__title">Catálogo 2026</h2>
+      </div>
+      <button type="button" class="index-drawer__close" id="indexClose" aria-label="Cerrar índice">&times;</button>
+    </div>
+    <ul class="index-drawer__list">
+      <li><a href="#slide-01" class="drawer-link" data-scroll-to="#slide-01"><span>01</span><strong>Portada Velz Celulares</strong><em>Catálogo 2026</em></a></li>
+      <li><a href="#slide-02" class="drawer-link" data-scroll-to="#slide-02"><span>02</span><strong>Equipos Importados</strong><em>930 278 973</em></a></li>
+      <li><a href="#slide-03" class="drawer-link" data-scroll-to="#slide-03"><span>03</span><strong>iPhone 13</strong><em>$1500 SOLES</em></a></li>
+      <li><a href="#slide-04" class="drawer-link" data-scroll-to="#slide-04"><span>04</span><strong>iPhone 13 Pro / Pro Max</strong><em>$1890 – $2290</em></a></li>
+      <li><a href="#slide-05" class="drawer-link" data-scroll-to="#slide-05"><span>05</span><strong>iPhone 14</strong><em>$1699 SOLES</em></a></li>
+      <li><a href="#slide-06" class="drawer-link" data-scroll-to="#slide-06"><span>06</span><strong>iPhone 14 Pro</strong><em>$2190 – $2290</em></a></li>
+      <li><a href="#slide-07" class="drawer-link" data-scroll-to="#slide-07"><span>07</span><strong>iPhone 14 Pro Max</strong><em>$2550 – $2650</em></a></li>
+      <li><a href="#slide-08" class="drawer-link" data-scroll-to="#slide-08"><span>08</span><strong>iPhone 15</strong><em>$2150 SOLES</em></a></li>
+      <li><a href="#slide-09" class="drawer-link" data-scroll-to="#slide-09"><span>09</span><strong>iPhone 15 Pro</strong><em>$2650 – $2750</em></a></li>
+      <li><a href="#slide-10" class="drawer-link" data-scroll-to="#slide-10"><span>10</span><strong>iPhone 15 Pro Max</strong><em>$3100</em></a></li>
+      <li><a href="#slide-11" class="drawer-link" data-scroll-to="#slide-11"><span>11</span><strong>iPhone 16</strong><em>$2650 – $2750</em></a></li>
+      <li><a href="#slide-12" class="drawer-link" data-scroll-to="#slide-12"><span>12</span><strong>iPhone 16 Pro / Pro Max</strong><em>$3150 – $3650</em></a></li>
+      <li><a href="#slide-13" class="drawer-link" data-scroll-to="#slide-13"><span>13</span><strong>iPhone 17</strong><em>$3450 SOLES</em></a></li>
+      <li><a href="#slide-14" class="drawer-link" data-scroll-to="#slide-14"><span>14</span><strong>iPhone 17 Pro</strong><em>$4650 SOLES</em></a></li>
+      <li><a href="#slide-15" class="drawer-link" data-scroll-to="#slide-15"><span>15</span><strong>iPhone 17 Pro Max</strong><em>$4790 SOLES</em></a></li>
+      <li><a href="#slide-16" class="drawer-link" data-scroll-to="#slide-16"><span>16</span><strong>Beneficios y Contacto</strong><em>Compra segura</em></a></li>
+    </ul>
+  </aside>
+
+  <main id="catalogMain">
+    <!-- =====================================================================
+         LÁMINA 01: PORTADA — VELZ CELULARES / CATALOGO 2026
+         ===================================================================== -->
+    <section id="slide-01" class="slide-section hero-cover" data-slide="01" data-series="portada" data-header-theme="light">
+      <div class="hero-cover__upper">
+        <div class="container hero-cover__topbar">
+          <span class="slide-tag">01 / 16</span>
+          <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--dark">
+            <span class="velz-phone-circle velz-phone-circle--dark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+            </span>
+            <span>930 278 973</span>
+          </a>
+        </div>
+
+        <div class="hero-cover__crest" data-anim="hero-crest">
+          <!-- Curved CATALOGO 2026 arc framing the bear mascot cleanly above the ears -->
+          <div class="crest-emblem">
+            <svg class="crest-arc" viewBox="0 0 320 136" aria-hidden="true">
+              <defs>
+                <path id="catalogoArcPath" d="M 32 126 A 128 96 0 0 1 288 126" />
+              </defs>
+              <text class="crest-arc__text" text-anchor="middle">
+                <textPath href="#catalogoArcPath" startOffset="50%">CATALOGO 2026</textPath>
+              </text>
+            </svg>
+            <img src="assets/velz-bear.svg" alt="Mascota Velz Celulares" class="crest-bear" width="401" height="395" />
+          </div>
+
+          <h1 class="hero-cover__title" aria-label="VELZ CELULARES — CATALOGO 2026">
+            <span class="sr-only">CATALOGO 2026 — </span>
+            <span class="reveal-line"><span class="reveal-line__inner hero-word-velz">VELZ</span></span>
+            <span class="reveal-line"><span class="reveal-line__inner hero-word-celulares">CELULARES</span></span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Horizontal Split Boundary + 3-iPhone Hero Fan -->
+      <div class="hero-cover__lower">
+        <div class="hero-cover__horizon" aria-hidden="true"></div>
+        <div class="hero-cover__phones" data-parallax="hero-phones">
+          <img src="assets/cover-phones.svg" alt="Tres iPhones en fundas MagSafe transparentes" class="hero-phones-img" width="678" height="720" />
+        </div>
+
+        <div class="container hero-cover__footer">
+          <div class="social-pair">
+            <a href="https://www.tiktok.com/@velz.celulares" target="_blank" rel="noopener noreferrer" class="social-handle">TIKTOK: VELZ.CELULARES</a>
+            <a href="https://www.instagram.com/velz.celulares" target="_blank" rel="noopener noreferrer" class="social-handle">IG: VELZ.CELULARES</a>
+          </div>
+          <a href="#slide-02" class="scroll-cue" data-scroll-to="#slide-02">
+            <span>Explorar catálogo</span>
+            <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 02: EQUIPOS IMPORTADOS
+         ===================================================================== -->
+    <section id="slide-02" class="slide-section intro-imported" data-slide="02" data-series="importados" data-header-theme="light">
+      <div class="intro-imported__upper">
+        <div class="container intro-imported__content">
+          <span class="slide-tag slide-tag--center">02 / 16</span>
+          <div class="intro-bear-wrap" data-clip-reveal>
+            <img src="assets/velz-bear.svg" alt="Isotipo Velz Celulares" class="intro-bear" width="401" height="395" />
+          </div>
+          <h2 class="intro-imported__title" data-stagger-lines>
+            <span class="reveal-line"><span class="reveal-line__inner">EQUIPOS</span></span>
+            <span class="reveal-line"><span class="reveal-line__inner">IMPORTADOS</span></span>
+          </h2>
+        </div>
+      </div>
+      <div class="intro-imported__lower">
+        <div class="container intro-imported__bottom">
+          <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--dark velz-phone-display--xl" data-stagger-item>
+            <span class="velz-phone-circle velz-phone-circle--dark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+            </span>
+            <span>930 278 973</span>
+          </a>
+
+          <div class="gen-jump-strip" data-stagger-item aria-label="Acceso directo por generación">
+            <span class="gen-jump-strip__label">SALTAR A GENERACIÓN</span>
+            <div class="gen-jump-strip__buttons">
+              <a href="#slide-03" class="gen-btn" data-scroll-to="#slide-03">iPhone 13</a>
+              <a href="#slide-05" class="gen-btn" data-scroll-to="#slide-05">iPhone 14</a>
+              <a href="#slide-08" class="gen-btn" data-scroll-to="#slide-08">iPhone 15</a>
+              <a href="#slide-11" class="gen-btn" data-scroll-to="#slide-11">iPhone 16</a>
+              <a href="#slide-13" class="gen-btn" data-scroll-to="#slide-13">iPhone 17</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 03: IPHONE 13 (Split #1B1B1B / #FAFAFA)
+         ===================================================================== -->
+    <section id="slide-03" class="slide-section velz-split velz-split--charcoal" data-slide="03" data-series="13" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block" data-stagger-item>
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" role="list" data-interactive-colors data-model="IPHONE 13">
+              <li><button type="button" class="color-chip is-selected" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1F2024"></span>NEGRO</button></li>
+              <li><button type="button" class="color-chip" data-color="ROJO"><span class="color-dot" style="--swatch:#B81D2B"></span>ROJO</button></li>
+              <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#28678C"></span>AZUL</button></li>
+              <li><button type="button" class="color-chip" data-color="ROSADO"><span class="color-dot" style="--swatch:#F3CFD6"></span>ROSADO</button></li>
+            </ul>
+          </div>
+
+          <div class="velz-brand-corner" data-stagger-item>
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">03 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage">
+        <div class="velz-phone-float" data-parallax="phone">
+          <img src="assets/iphone-13.svg" alt="iPhone 13 frente y parte posterior en color rosado" width="370" height="680" />
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 13</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col" data-stagger-item>
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>6,1" Super Retina XDR</li>
+                <li>A15 BIONIC</li>
+                <li>4 GB RAM</li>
+                <li>128 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div class="price-col" data-stagger-item>
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="velz-price-stack">
+                <span class="velz-price-big">$1500</span>
+                <span class="velz-price-currency">SOLES</span>
+              </div>
+              <a class="whatsapp-cta" href="https://wa.me/51930278973?text=Hola%20Velz%20Celulares%2C%20me%20interesa%20el%20IPHONE%2013%20(128%20GB%20-%20%241500%20SOLES)" target="_blank" rel="noopener noreferrer" data-wa-link data-base-model="IPHONE 13" data-base-price="$1500 SOLES">
+                Consultar por WhatsApp →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 04: COMPARATIVA DUAL — IPHONE 13 PRO vs IPHONE 13 PRO MAX
+         ===================================================================== -->
+    <section id="slide-04" class="slide-section dual-compare" data-slide="04" data-series="13" data-header-theme="light">
+      <div class="dual-compare__bar">
+        <div class="container dual-compare__bar-inner">
+          <div class="dual-compare__meta">
+            <span class="slide-tag">04 / 16</span>
+            <span class="dual-compare__eyebrow">COMPARATIVA PRO · SERIE 13</span>
+          </div>
+          <div class="capacity-switcher" role="group" aria-label="Seleccionar capacidad Serie 13 Pro" data-capacity-group="gen13pro">
+            <span class="capacity-switcher__label">Capacidad:</span>
+            <button type="button" class="cap-btn is-active" data-cap="128 GB">128 GB</button>
+            <button type="button" class="cap-btn" data-cap="256 GB">256 GB</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dual-compare__grid">
+        <!-- Top / Left Half: Light (#FAFAFA) — IPHONE 13 PRO -->
+        <article class="dual-half dual-half--light" data-clip-reveal>
+          <div class="dual-half__content">
+            <h2 class="dual-half__title">IPHONE 13 PRO</h2>
+
+            <div class="dual-half__cols">
+              <div>
+                <h3 class="velz-kicker">CARACTERISTICAS</h3>
+                <ul class="velz-bullet-list velz-bullet-list--compact">
+                  <li>A15 BIONIC</li>
+                  <li>6 GB RAM</li>
+                  <li>SUPER RETINA XDR 6,1</li>
+                  <li>12.12.12 MP</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="velz-kicker">COLORES</h3>
+                <ul class="color-swatch-list color-swatch-list--dark-ink" data-interactive-colors data-model="IPHONE 13 PRO">
+                  <li><button type="button" class="color-chip is-selected" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C1C1E"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F2F2F5"></span>BLANCO</button></li>
+                  <li><button type="button" class="color-chip" data-color="DORADO"><span class="color-dot" style="--swatch:#D6BF93"></span>DORADO</button></li>
+                  <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#7092B0"></span>AZUL</button></li>
+                  <li><button type="button" class="color-chip" data-color="GRAFITO"><span class="color-dot" style="--swatch:#535357"></span>GRAFITO</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dual-price-box" data-capacity-target="gen13pro">
+              <h3 class="velz-kicker">PRECIO:</h3>
+              <div class="price-tier-list">
+                <div class="price-tier is-highlighted" data-tier="128 GB">128 GB - $1890</div>
+                <div class="price-tier" data-tier="256 GB">256 GB - $1990</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dual-half__media" data-parallax="phone">
+            <img src="assets/iphone-13-pro.svg" alt="iPhone 13 Pro Grafito" width="343" height="656" />
+          </div>
+        </article>
+
+        <!-- Bottom / Right Half: Dark (#1B1B1B) — IPHONE 13 PRO MAX -->
+        <article class="dual-half dual-half--dark" data-clip-reveal>
+          <div class="dual-half__media" data-parallax="phone">
+            <img src="assets/iphone-13-pro-max.svg" alt="iPhone 13 Pro Max Azul Sierra" width="353" height="680" />
+          </div>
+
+          <div class="dual-half__content">
+            <h2 class="dual-half__title dual-half__title--max">IPHONE 13 PRO MAX</h2>
+
+            <div class="dual-half__cols">
+              <div>
+                <h3 class="velz-kicker velz-kicker--light">CARACTERISTICAS</h3>
+                <ul class="velz-bullet-list velz-bullet-list--compact velz-bullet-list--light">
+                  <li>A15 BIONIC</li>
+                  <li>48.12.12 MP</li>
+                  <li>6 GB RAM LPDDR5X</li>
+                  <li>256 GB ALMACENAMIENTO</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="velz-kicker velz-kicker--light">COLORES</h3>
+                <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 13 PRO MAX">
+                  <li><button type="button" class="color-chip is-selected" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C1C1E"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="PLATA"><span class="color-dot" style="--swatch:#E5E6E8"></span>PLATA</button></li>
+                  <li><button type="button" class="color-chip" data-color="DORADO"><span class="color-dot" style="--swatch:#D6BF93"></span>DORADO</button></li>
+                  <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#7092B0"></span>AZUL</button></li>
+                  <li><button type="button" class="color-chip" data-color="GRAFITO"><span class="color-dot" style="--swatch:#535357"></span>GRAFITO</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dual-price-box" data-capacity-target="gen13pro">
+              <h3 class="velz-kicker velz-kicker--light">PRECIO:</h3>
+              <div class="price-tier-list price-tier-list--light">
+                <div class="price-tier is-highlighted" data-tier="128 GB">128 GB - $2190</div>
+                <div class="price-tier" data-tier="256 GB">256 GB - $2290</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BLOQUE SERIE 14 (LÁMINAS 05, 06, 07) — STICKY EDITORIAL SHOWCASE
+         ===================================================================== -->
+    <div class="sticky-generation" id="serie14Showcase" data-series="14">
+      <div class="sticky-generation__rail">
+        <div class="sticky-generation__card">
+          <div class="sticky-gen-head">
+            <img src="assets/velz-bear.svg" alt="Velz" width="38" height="37" />
+            <span>SERIE 14 · LÁMINAS 05–07</span>
+          </div>
+          <h2 class="sticky-gen-title" id="s14ActiveTitle">IPHONE 14</h2>
+          <p class="sticky-gen-price" id="s14ActivePrice">$1699 SOLES</p>
+          <p class="sticky-gen-note">Selecciona o desplázate entre los tres modelos de la línea 14 para explorar acabados, especificaciones y precios unitarios.</p>
+          <div class="sticky-gen-tabs" role="tablist" aria-label="Modelos Serie 14">
+            <a href="#slide-05" class="sticky-tab is-active" data-scroll-to="#slide-05" data-s14-tab="05"><span>05</span>iPhone 14</a>
+            <a href="#slide-06" class="sticky-tab" data-scroll-to="#slide-06" data-s14-tab="06"><span>06</span>iPhone 14 Pro</a>
+            <a href="#slide-07" class="sticky-tab" data-scroll-to="#slide-07" data-s14-tab="07"><span>07</span>iPhone 14 Pro Max</a>
+          </div>
+          <a href="tel:+51930278973" class="sticky-gen-call">Contacto directo · 930 278 973</a>
+        </div>
+      </div>
+
+      <div class="sticky-generation__slides">
+        <!-- LÁMINA 05: IPHONE 14 (Solid #000000 / #FAFAFA) -->
+        <section id="slide-05" class="slide-section velz-split velz-split--onyx" data-slide="05" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14" data-s14-price="$1699 SOLES">
+          <div class="velz-split__top">
+            <div class="container velz-split__top-grid">
+              <div class="colors-block">
+                <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+                <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 14">
+                  <li><button type="button" class="color-chip is-selected" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F0"></span>BLANCO</button></li>
+                  <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1C2127"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="ROJO"><span class="color-dot" style="--swatch:#E11D2D"></span>ROJO</button></li>
+                  <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#8CA8BE"></span>AZUL</button></li>
+                </ul>
+              </div>
+              <div class="velz-brand-corner">
+                <div class="velz-corner-contact">
+                  <span class="slide-tag slide-tag--darkbg">05 / 16</span>
+                  <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                    <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                    </span>
+                    <span>930 278 973</span>
+                  </a>
+                </div>
+                <div class="velz-corner-mark">
+                  <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+                  <span>VELZ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="velz-split__stage">
+            <div class="velz-phone-float velz-phone-float--wide" data-parallax="phone">
+              <img src="assets/iphone-14.svg" alt="Gama de colores iPhone 14" width="740" height="452" />
+            </div>
+          </div>
+
+          <div class="velz-split__bottom">
+            <div class="container">
+              <h2 class="velz-model-title" data-clip-reveal>IPHONE 14</h2>
+              <div class="velz-spec-price-grid">
+                <div class="specs-col">
+                  <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+                  <ul class="velz-bullet-list">
+                    <li>6,1" Super Retina XDR</li>
+                    <li>A15 BIONIC</li>
+                    <li>6 GB RAM LPDDR5X</li>
+                    <li>128 GB ALMACENAMIENTO</li>
+                  </ul>
+                </div>
+                <div class="price-col">
+                  <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+                  <div class="velz-price-stack">
+                    <span class="velz-price-big">$1699</span>
+                    <span class="velz-price-currency">SOLES</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LÁMINA 06: IPHONE 14 PRO (#1B1B1B / #FAFAFA) -->
+        <section id="slide-06" class="slide-section velz-split velz-split--charcoal" data-slide="06" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14 PRO" data-s14-price="128 GB $2190 · 256 GB $2290">
+          <div class="velz-split__top">
+            <div class="container velz-split__top-grid">
+              <div class="colors-block">
+                <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+                <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 14 PRO">
+                  <li><button type="button" class="color-chip is-selected" data-color="MORADO"><span class="color-dot" style="--swatch:#594F63"></span>MORADO</button></li>
+                  <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1F2022"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="PLATA"><span class="color-dot" style="--swatch:#EAEAE6"></span>PLATA</button></li>
+                  <li><button type="button" class="color-chip" data-color="ORO"><span class="color-dot" style="--swatch:#DFCBA1"></span>ORO</button></li>
+                </ul>
+              </div>
+              <div class="velz-brand-corner">
+                <div class="velz-corner-contact">
+                  <span class="slide-tag slide-tag--darkbg">06 / 16</span>
+                  <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                    <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                    </span>
+                    <span>930 278 973</span>
+                  </a>
+                </div>
+                <div class="velz-corner-mark">
+                  <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+                  <span>VELZ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="velz-split__stage">
+            <div class="velz-phone-float" data-parallax="phone">
+              <img src="assets/iphone-14-pro.svg" alt="iPhone 14 Pro Morado Oscuro" width="331" height="590" />
+            </div>
+          </div>
+
+          <div class="velz-split__bottom">
+            <div class="container">
+              <h2 class="velz-model-title" data-clip-reveal>IPHONE 14 PRO</h2>
+              <div class="velz-spec-price-grid">
+                <div class="specs-col">
+                  <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+                  <ul class="velz-bullet-list">
+                    <li>PANTALLA DE 120 Hz</li>
+                    <li>48- 12- 12 MP</li>
+                    <li>6 GB RAM</li>
+                    <li>256 GB ALMACENAMIENTO</li>
+                  </ul>
+                </div>
+                <div class="price-col">
+                  <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+                  <div class="capacity-switcher capacity-switcher--inline" data-capacity-group="s14p">
+                    <button type="button" class="cap-btn is-active" data-cap="128 GB">128 GB</button>
+                    <button type="button" class="cap-btn" data-cap="256 GB">256 GB</button>
+                  </div>
+                  <div class="price-tier-list" data-capacity-target="s14p">
+                    <div class="price-tier is-highlighted" data-tier="128 GB">128 GB - $2190</div>
+                    <div class="price-tier" data-tier="256 GB">256 GB- $2290</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LÁMINA 07: IPHONE 14 PRO MAX (#1B1B1B / #FAFAFA) -->
+        <section id="slide-07" class="slide-section velz-split velz-split--charcoal" data-slide="07" data-series="14" data-header-theme="dark" data-s14-title="IPHONE 14 PRO MAX" data-s14-price="128 GB $2550 · 256 GB $2650">
+          <div class="velz-split__top">
+            <div class="container velz-split__top-grid">
+              <div class="colors-block">
+                <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+                <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 14 PRO MAX">
+                  <li><button type="button" class="color-chip is-selected" data-color="MORADO"><span class="color-dot" style="--swatch:#594F63"></span>MORADO</button></li>
+                  <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1F2022"></span>NEGRO</button></li>
+                  <li><button type="button" class="color-chip" data-color="PLATA"><span class="color-dot" style="--swatch:#EAEAE6"></span>PLATA</button></li>
+                  <li><button type="button" class="color-chip" data-color="DORADO"><span class="color-dot" style="--swatch:#DFCBA1"></span>DORADO</button></li>
+                </ul>
+              </div>
+              <div class="velz-brand-corner">
+                <div class="velz-corner-contact">
+                  <span class="slide-tag slide-tag--darkbg">07 / 16</span>
+                  <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                    <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                    </span>
+                    <span>930 278 973</span>
+                  </a>
+                </div>
+                <div class="velz-corner-mark">
+                  <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+                  <span>VELZ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="velz-split__stage">
+            <div class="velz-phone-float velz-phone-float--wide" data-parallax="phone">
+              <img src="assets/iphone-14-pro-max.svg" alt="iPhone 14 Pro Max en todos sus acabados" width="760" height="536" />
+            </div>
+          </div>
+
+          <div class="velz-split__bottom">
+            <div class="container">
+              <h2 class="velz-model-title" data-clip-reveal>IPHONE 14 PRO MAX</h2>
+              <div class="velz-spec-price-grid">
+                <div class="specs-col">
+                  <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+                  <ul class="velz-bullet-list">
+                    <li>A16 BIONIC</li>
+                    <li>48. 12. 12 MP</li>
+                    <li>6 GB RAM LPDDR5X</li>
+                    <li>256 GB ALMACENAMIENTO</li>
+                  </ul>
+                </div>
+                <div class="price-col">
+                  <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+                  <div class="capacity-switcher capacity-switcher--inline" data-capacity-group="s14pm">
+                    <button type="button" class="cap-btn is-active" data-cap="128 GB">128 GB</button>
+                    <button type="button" class="cap-btn" data-cap="256 GB">256 GB</button>
+                  </div>
+                  <div class="price-tier-list" data-capacity-target="s14pm">
+                    <div class="price-tier is-highlighted" data-tier="128 GB">128 GB - $2550</div>
+                    <div class="price-tier" data-tier="256 GB">256 GB- $2650</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         LÁMINA 08: IPHONE 15 (#000000 / #FAFAFA)
+         ===================================================================== -->
+    <section id="slide-08" class="slide-section velz-split velz-split--onyx" data-slide="08" data-series="15" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block">
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 15">
+              <li><button type="button" class="color-chip is-selected" data-color="ROSADO"><span class="color-dot" style="--swatch:#F2D5DB"></span>ROSADO</button></li>
+              <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#282A2E"></span>NEGRO</button></li>
+              <li><button type="button" class="color-chip" data-color="CELESTE"><span class="color-dot" style="--swatch:#CBDCE8"></span>CELESTE</button></li>
+            </ul>
+          </div>
+          <div class="velz-brand-corner">
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">08 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage">
+        <div class="velz-phone-float velz-phone-float--wide" data-parallax="phone">
+          <img src="assets/iphone-15.svg" alt="Línea de colores iPhone 15" width="740" height="509" />
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 15</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col">
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>A16 BIONIC</li>
+                <li>DYNAMIC ISLAND</li>
+                <li>6 GB RAM</li>
+                <li>128 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div class="price-col">
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="velz-price-stack">
+                <span class="velz-price-big">$2150</span>
+                <span class="velz-price-currency">SOLES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 09: IPHONE 15 PRO (#000000 / #FAFAFA)
+         ===================================================================== -->
+    <section id="slide-09" class="slide-section velz-split velz-split--onyx" data-slide="09" data-series="15" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block">
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 15 PRO">
+              <li><button type="button" class="color-chip is-selected" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
+              <li><button type="button" class="color-chip" data-color="TIT. AZUL"><span class="color-dot" style="--swatch:#37495E"></span>TIT. AZUL</button></li>
+              <li><button type="button" class="color-chip" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1ED"></span>TIT. BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#2B2C2F"></span>TIT. NEGRO</button></li>
+            </ul>
+          </div>
+          <div class="velz-brand-corner">
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">09 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage">
+        <div class="velz-phone-float" data-parallax="phone">
+          <img src="assets/iphone-15-pro.svg" alt="iPhone 15 Pro Titanio Blanco" width="441" height="540" />
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 15 PRO</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col">
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>48-12-12 MP</li>
+                <li>3.290 MAH</li>
+                <li>8 GB DE RAM</li>
+                <li>256 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div class="price-col">
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="capacity-switcher capacity-switcher--inline" data-capacity-group="s15p">
+                <button type="button" class="cap-btn is-active" data-cap="128 GB">128 GB</button>
+                <button type="button" class="cap-btn" data-cap="256 GB">256 GB</button>
+              </div>
+              <div class="price-tier-list" data-capacity-target="s15p">
+                <div class="price-tier is-highlighted" data-tier="128 GB">128 GB- $2650</div>
+                <div class="price-tier" data-tier="256 GB">256 GB- $2750</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 10: IPHONE 15 PRO MAX (Diseño Especial Invertido 67% Oscuro + Acento #49A2FF)
+         ===================================================================== -->
+    <section id="slide-10" class="slide-section deep-dark-slide" data-slide="10" data-series="15" data-header-theme="dark">
+      <div class="deep-dark-slide__upper">
+        <div class="container">
+          <div class="deep-dark-slide__topbar">
+            <span class="slide-tag slide-tag--darkbg">10 / 16</span>
+            <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+              <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+              </span>
+              <span>930 278 973</span>
+            </a>
+          </div>
+
+          <h2 class="deep-dark-slide__title" data-stagger-lines>
+            <span class="reveal-line"><span class="reveal-line__inner">IPHONE 15 PRO</span></span>
+            <span class="reveal-line"><span class="reveal-line__inner">MAX</span></span>
+          </h2>
+
+          <div class="deep-dark-slide__cols">
+            <div>
+              <h3 class="velz-kicker velz-kicker--light">CARACTERISTICAS:</h3>
+              <ul class="velz-bullet-list velz-bullet-list--light">
+                <li>A17 PRO BIONIC</li>
+                <li>48. 12. 12 MP</li>
+                <li>4,422MAH</li>
+                <li>8 GB DE RAM</li>
+                <li>256 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</h3>
+              <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 15 PRO MAX">
+                <li><button type="button" class="color-chip is-selected" data-color="NEGRO"><span class="color-dot" style="--swatch:#2D2E32"></span>NEGRO</button></li>
+                <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F1F1EE"></span>BLANCO</button></li>
+                <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#3D516B"></span>AZUL</button></li>
+                <li><button type="button" class="color-chip" data-color="NATURAL"><span class="color-dot" style="--swatch:#BEB9AF"></span>NATURAL</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deep-dark-slide__lower">
+        <div class="container deep-dark-slide__bottom-grid">
+          <div class="deep-dark-slide__visual" data-parallax="phone">
+            <!-- #49A2FF Titanium Blue decorative backdrop from Canva Slide 10 -->
+            <div class="titanium-blue-shape" aria-hidden="true"></div>
+            <img src="assets/iphone-15-pro-max.svg" alt="iPhone 15 Pro Max Titanio Natural, Azul, Blanco y Negro" width="736" height="527" />
+          </div>
+          <div class="deep-dark-slide__price">
+            <h3 class="velz-kicker velz-kicker--dark">PRECIO:</h3>
+            <p class="velz-price-cap">256 GB</p>
+            <p class="velz-price-big">$3100</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 11: IPHONE 16 (#1B1B1B / #FAFAFA)
+         ===================================================================== -->
+    <section id="slide-11" class="slide-section velz-split velz-split--charcoal" data-slide="11" data-series="16" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block">
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 16">
+              <li><button type="button" class="color-chip is-selected" data-color="MORADO"><span class="color-dot" style="--swatch:#7B8CE8"></span>MORADO</button></li>
+              <li><button type="button" class="color-chip" data-color="ROSADO"><span class="color-dot" style="--swatch:#F1A7D2"></span>ROSADO</button></li>
+              <li><button type="button" class="color-chip" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="VERDE"><span class="color-dot" style="--swatch:#98CEC6"></span>VERDE</button></li>
+              <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#222327"></span>NEGRO</button></li>
+            </ul>
+          </div>
+          <div class="velz-brand-corner">
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">11 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage">
+        <div class="velz-phone-float" data-parallax="phone">
+          <img src="assets/iphone-16.svg" alt="iPhone 16 Ultramarino" width="361" height="680" />
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 16</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col">
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>A18 BIONIC</li>
+                <li>6,1" Super Retina XDR</li>
+                <li>6 GB RAM</li>
+                <li>128 GB ALMAC.</li>
+              </ul>
+            </div>
+            <div class="price-col">
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="capacity-switcher capacity-switcher--inline" data-capacity-group="s16">
+                <button type="button" class="cap-btn is-active" data-cap="128 GB">128 GB</button>
+                <button type="button" class="cap-btn" data-cap="256 GB">256 GB</button>
+              </div>
+              <div class="price-tier-list" data-capacity-target="s16">
+                <div class="price-tier is-highlighted" data-tier="128 GB">128 GB -$ 2650</div>
+                <div class="price-tier" data-tier="256 GB">256 GB -$2750</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 12: COMPARATIVA DUAL — IPHONE 16 PRO vs IPHONE 16 PRO MAX
+         ===================================================================== -->
+    <section id="slide-12" class="slide-section dual-compare" data-slide="12" data-series="16" data-header-theme="light">
+      <div class="dual-compare__bar">
+        <div class="container dual-compare__bar-inner">
+          <div class="dual-compare__meta">
+            <span class="slide-tag">12 / 16</span>
+            <span class="dual-compare__eyebrow">COMPARATIVA TITANIO · SERIE 16 PRO</span>
+          </div>
+          <div class="capacity-switcher" role="group" aria-label="Seleccionar capacidad Serie 16 Pro" data-capacity-group="gen16pro">
+            <span class="capacity-switcher__label">Capacidad 16 Pro:</span>
+            <button type="button" class="cap-btn is-active" data-cap="128 GB">128 GB</button>
+            <button type="button" class="cap-btn" data-cap="256 GB">256 GB</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dual-compare__grid">
+        <!-- Light Half (#FAFAFA): IPHONE 16 PRO -->
+        <article class="dual-half dual-half--light" data-clip-reveal>
+          <div class="dual-half__content">
+            <h2 class="dual-half__title">IPHONE 16 PRO</h2>
+
+            <div class="dual-half__cols">
+              <div>
+                <h3 class="velz-kicker">CARACTERISTICAS</h3>
+                <ul class="velz-bullet-list velz-bullet-list--compact">
+                  <li>A18 PRO BIONIC</li>
+                  <li>SUPER RETINA XDR 6.3 "</li>
+                  <li>48.48.12 MP</li>
+                  <li>256 GB ALMACENAMIENTO</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="velz-kicker">COLORES</h3>
+                <ul class="color-swatch-list color-swatch-list--dark-ink" data-interactive-colors data-model="IPHONE 16 PRO">
+                  <li><button type="button" class="color-chip is-selected" data-color="TIT. DESIERTO"><span class="color-dot" style="--swatch:#C5A891"></span>TIT. DESIERTO</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1EE"></span>TIT. BLANCO</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#262629"></span>TIT. NEGRO</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dual-price-box" data-capacity-target="gen16pro">
+              <h3 class="velz-kicker">PRECIO:</h3>
+              <div class="price-tier-list">
+                <div class="price-tier is-highlighted" data-tier="128 GB">128 GB- $3150</div>
+                <div class="price-tier" data-tier="256 GB">256 GB- $3350</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dual-half__media" data-parallax="phone">
+            <img src="assets/iphone-16-pro.svg" alt="iPhone 16 Pro Titanio Negro" width="393" height="580" />
+          </div>
+        </article>
+
+        <!-- Dark Half (#1B1B1B): IPHONE 16 PRO MAX -->
+        <article class="dual-half dual-half--dark" data-clip-reveal>
+          <div class="dual-half__media" data-parallax="phone">
+            <img src="assets/iphone-16-pro-max.svg" alt="iPhone 16 Pro Max Titanio Natural" width="381" height="680" />
+          </div>
+
+          <div class="dual-half__content">
+            <h2 class="dual-half__title dual-half__title--max">IPHONE 16 PRO MAX</h2>
+
+            <div class="dual-half__cols">
+              <div>
+                <h3 class="velz-kicker velz-kicker--light">CARACTERISTICAS</h3>
+                <ul class="velz-bullet-list velz-bullet-list--compact velz-bullet-list--light">
+                  <li>A18 PRO BIONIC</li>
+                  <li>SUPER RETINA XDR 6.9 "</li>
+                  <li>48.48.12 MP</li>
+                  <li>256 GB ALMACENAMIENTO</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="velz-kicker velz-kicker--light">COLORES</h3>
+                <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 16 PRO MAX">
+                  <li><button type="button" class="color-chip is-selected" data-color="TIT. DESIERTO"><span class="color-dot" style="--swatch:#C5A891"></span>TIT. DESIERTO</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. NATURAL"><span class="color-dot" style="--swatch:#B7B2A8"></span>TIT. NATURAL</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. BLANCO"><span class="color-dot" style="--swatch:#F1F1EE"></span>TIT. BLANCO</button></li>
+                  <li><button type="button" class="color-chip" data-color="TIT. NEGRO"><span class="color-dot" style="--swatch:#262629"></span>TIT. NEGRO</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dual-price-box">
+              <h3 class="velz-kicker velz-kicker--light">PRECIO:</h3>
+              <div class="price-tier-list price-tier-list--light">
+                <div class="price-tier is-highlighted">256 GB- $3650</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BLOQUE SERIE 17 FLAGSHIP (LÁMINAS 13, 14, 15) + COMPARADOR INTERACTIVO
+         ===================================================================== -->
+    <section class="serie17-hub" data-series="17">
+      <div class="container serie17-hub__inner">
+        <div class="serie17-hub__head">
+          <div>
+            <span class="slide-tag slide-tag--darkbg">SERIE 17 · LÁMINAS 13–15</span>
+            <h2 class="serie17-hub__title">NUEVA GENERACIÓN 17</h2>
+          </div>
+          <div class="serie17-tabs" role="tablist" aria-label="Comparador rápido Serie 17">
+            <button type="button" class="s17-tab is-active" role="tab" aria-selected="true" data-s17-model="17">iPhone 17</button>
+            <button type="button" class="s17-tab" role="tab" aria-selected="false" data-s17-model="17pro">iPhone 17 Pro</button>
+            <button type="button" class="s17-tab" role="tab" aria-selected="false" data-s17-model="17pm">iPhone 17 Pro Max</button>
+          </div>
+        </div>
+
+        <div class="serie17-spotlight" id="s17Spotlight">
+          <div class="serie17-spotlight__meta">
+            <p class="serie17-spotlight__badge" id="s17SpotBadge">LÁMINA 13 / 16 · 48MP On all three cameras</p>
+            <h3 class="serie17-spotlight__name" id="s17SpotName">IPHONE 17</h3>
+            <p class="serie17-spotlight__price" id="s17SpotPrice">$3450 SOLES</p>
+            <ul class="serie17-spotlight__specs" id="s17SpotSpecs">
+              <li>120 Hz</li>
+              <li>LTPO OLED 6,3"</li>
+              <li>8 GB RAM</li>
+              <li>256 GB ALMACENAMIENTO</li>
+            </ul>
+            <p class="serie17-spotlight__colors" id="s17SpotColors">Colores: BLANCO · NEGRO · ROSADO · VERDE · AZUL</p>
+            <a href="#slide-13" class="serie17-spotlight__jump" id="s17SpotJump" data-scroll-to="#slide-13">Ver ficha completa ↓</a>
+          </div>
+          <div class="serie17-spotlight__visual">
+            <img src="assets/iphone-17.svg" alt="Vista rápida Serie 17" id="s17SpotImg" width="392" height="680" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 13: IPHONE 17 -->
+    <section id="slide-13" class="slide-section velz-split velz-split--onyx" data-slide="13" data-series="17" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block">
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 17">
+              <li><button type="button" class="color-chip is-selected" data-color="BLANCO"><span class="color-dot" style="--swatch:#F5F5F7"></span>BLANCO</button></li>
+              <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#1F2024"></span>NEGRO</button></li>
+              <li><button type="button" class="color-chip" data-color="ROSADO"><span class="color-dot" style="--swatch:#E5CFE8"></span>ROSADO</button></li>
+              <li><button type="button" class="color-chip" data-color="VERDE"><span class="color-dot" style="--swatch:#98C7B4"></span>VERDE</button></li>
+              <li><button type="button" class="color-chip" data-color="AZUL"><span class="color-dot" style="--swatch:#7EA7D9"></span>AZUL</button></li>
+            </ul>
+          </div>
+          <div class="velz-brand-corner">
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">13 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage velz-split__stage--with-badge">
+        <div class="velz-phone-float" data-parallax="phone">
+          <img src="assets/iphone-17.svg" alt="iPhone 17 Lavanda" width="392" height="680" />
+        </div>
+        <div class="camera-48mp-badge" data-stagger-item>
+          <span class="camera-48mp-badge__big">48MP</span>
+          <span class="camera-48mp-badge__sub">On all three cameras</span>
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 17</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col">
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>120 Hz</li>
+                <li>LTPO OLED 6,3"</li>
+                <li>8 GB RAM</li>
+                <li>256 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div class="price-col">
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="velz-price-stack">
+                <span class="velz-price-big">$3450</span>
+                <span class="velz-price-currency">SOLES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 14: IPHONE 17 PRO -->
+    <section id="slide-14" class="slide-section velz-split velz-split--charcoal" data-slide="14" data-series="17" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block">
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 17 PRO">
+              <li><button type="button" class="color-chip is-selected" data-color="ANARANJADO"><span class="color-dot" style="--swatch:#E97A35"></span>ANARANJADO</button></li>
+              <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#2B3448"></span>NEGRO</button></li>
+              <li><button type="button" class="color-chip" data-color="PLATA"><span class="color-dot" style="--swatch:#E6E7EB"></span>PLATA</button></li>
+            </ul>
+          </div>
+          <div class="velz-brand-corner">
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">14 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage velz-split__stage--with-badge">
+        <div class="velz-phone-float velz-phone-float--compact" data-parallax="phone">
+          <img src="assets/iphone-17-pro.svg" alt="iPhone 17 Pro Plata, Anaranjado y Negro" width="312" height="349" />
+        </div>
+        <div class="camera-48mp-badge" data-stagger-item>
+          <span class="camera-48mp-badge__big">48MP</span>
+          <span class="camera-48mp-badge__sub">On all three cameras</span>
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 17 PRO</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col">
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>OLED XDR 6,3"</li>
+                <li>48. 48. 48 mp</li>
+                <li>8 GB RAM</li>
+                <li>256 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div class="price-col">
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="velz-price-stack">
+                <span class="velz-price-big">$4650</span>
+                <span class="velz-price-currency">SOLES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÁMINA 15: IPHONE 17 PRO MAX -->
+    <section id="slide-15" class="slide-section velz-split velz-split--charcoal" data-slide="15" data-series="17" data-header-theme="dark">
+      <div class="velz-split__top">
+        <div class="container velz-split__top-grid">
+          <div class="colors-block">
+            <p class="velz-kicker velz-kicker--light">COLORES<br />DISPONIBLES:</p>
+            <ul class="color-swatch-list" data-interactive-colors data-model="IPHONE 17 PRO MAX">
+              <li><button type="button" class="color-chip is-selected" data-color="ANARANJADO"><span class="color-dot" style="--swatch:#E97A35"></span>ANARANJADO</button></li>
+              <li><button type="button" class="color-chip" data-color="NEGRO"><span class="color-dot" style="--swatch:#2B3448"></span>NEGRO</button></li>
+              <li><button type="button" class="color-chip" data-color="PLATA"><span class="color-dot" style="--swatch:#E6E7EB"></span>PLATA</button></li>
+            </ul>
+          </div>
+          <div class="velz-brand-corner">
+            <div class="velz-corner-contact">
+              <span class="slide-tag slide-tag--darkbg">15 / 16</span>
+              <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+                <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                </span>
+                <span>930 278 973</span>
+              </a>
+            </div>
+            <div class="velz-corner-mark">
+              <img src="assets/velz-bear-light.svg" alt="Velz" width="121" height="114" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="velz-split__stage velz-split__stage--with-badge">
+        <div class="velz-phone-float velz-phone-float--compact" data-parallax="phone">
+          <img src="assets/iphone-17-pro.svg" alt="iPhone 17 Pro Max Plata, Anaranjado y Negro" width="312" height="349" />
+        </div>
+        <div class="camera-48mp-badge" data-stagger-item>
+          <span class="camera-48mp-badge__big">48MP</span>
+          <span class="camera-48mp-badge__sub">On all three cameras</span>
+        </div>
+      </div>
+
+      <div class="velz-split__bottom">
+        <div class="container">
+          <h2 class="velz-model-title" data-clip-reveal>IPHONE 17 PRO MAX</h2>
+          <div class="velz-spec-price-grid">
+            <div class="specs-col">
+              <h3 class="velz-kicker velz-kicker--dark">CARACTERISTICAS</h3>
+              <ul class="velz-bullet-list">
+                <li>OLED XDR 6,3"</li>
+                <li>48. 48. 48 mp</li>
+                <li>8 GB RAM</li>
+                <li>256 GB ALMACENAMIENTO</li>
+              </ul>
+            </div>
+            <div class="price-col">
+              <h3 class="velz-kicker velz-kicker--dark">PRECIO UNITARIO</h3>
+              <div class="velz-price-stack">
+                <span class="velz-price-big">$4790</span>
+                <span class="velz-price-currency">SOLES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LÁMINA 16: BENEFICIOS DE TU COMPRA & CONTACTANOS
+         ===================================================================== -->
+    <section id="slide-16" class="slide-section closing-benefits" data-slide="16" data-series="beneficios" data-header-theme="dark">
+      <div class="closing-benefits__upper">
+        <div class="container closing-benefits__top">
+          <span class="slide-tag slide-tag--darkbg">16 / 16</span>
+          <div class="closing-contact-block" data-stagger-item>
+            <p class="closing-contact-block__label">CONTACTANOS</p>
+            <a href="tel:+51930278973" class="velz-phone-display velz-phone-display--light">
+              <span class="velz-phone-circle velz-phone-circle--light" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+              </span>
+              <span>930 278 973</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="tote-showcase" data-parallax="phone">
+          <div class="tote-showcase__bag">
+            <img src="assets/tote-bag.svg" alt="Bolsa de tela blanca Velz" class="tote-bag-img" width="332" height="613" />
+            <div class="tote-print">
+              <img src="assets/velz-bear.svg" alt="Logo Velz estampado en bolsa" width="110" height="108" />
+              <span>VELZ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing-benefits__lower">
+        <div class="container">
+          <h2 class="closing-benefits__title" data-clip-reveal>BENEFICIOS DE TU COMPRA</h2>
+
+          <div class="benefits-columns" id="benefitsColumns">
+            <article class="benefit-col is-open" data-stagger-item>
+              <button type="button" class="benefit-col__trigger" aria-expanded="true">
+                <h3 class="benefit-col__heading">BOLETA DE COMPRA<br />ESTADOUNIDENSE</h3>
+                <span class="benefit-col__icon" aria-hidden="true">−</span>
+              </button>
+              <div class="benefit-col__panel">
+                <p>No solo vendemos un equipo; entregamos tranquilidad. Cada uno de nuestros dispositivos incluye su boleta de compra original de Estados Unidos, lo que certifica la procedencia legal y auténtica del producto.</p>
+              </div>
+            </article>
+
+            <article class="benefit-col is-open" data-stagger-item>
+              <button type="button" class="benefit-col__trigger" aria-expanded="true">
+                <h3 class="benefit-col__heading">LIBERTAD TOTAL Y<br />CONECTIVIDAD GLOBAL</h3>
+                <span class="benefit-col__icon" aria-hidden="true">−</span>
+              </button>
+              <div class="benefit-col__panel">
+                <p>Tu celular, tus reglas. Todos nuestros equipos llegan 100% liberados de fábrica, listos para funcionar con cualquier operador local o internacional desde el primer segundo. Además, cuentan con soporte completo para tecnología eSIM</p>
+              </div>
+            </article>
+
+            <article class="benefit-col is-open" data-stagger-item>
+              <button type="button" class="benefit-col__trigger" aria-expanded="true">
+                <h3 class="benefit-col__heading">PRECIO JUSTO Y<br />COMPETITIVO</h3>
+                <span class="benefit-col__icon" aria-hidden="true">−</span>
+              </button>
+              <div class="benefit-col__panel">
+                <p>Sabemos que comparas precios, es por ello que gracias a nuestro modelo de importación directa, optimizamos costos para ofrecerte precios más competitivos que en Marketplace o Mercado Libre.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive Quick Quote / Direct Order Bar using exact catalog data -->
+          <div class="quick-quote-box" data-stagger-item>
+            <div class="quick-quote-box__info">
+              <p class="velz-kicker velz-kicker--dark">COTIZADOR DIRECTO · CATÁLOGO 2026</p>
+              <h3 class="quick-quote-box__heading">Elige tu equipo y solicita disponibilidad inmediata</h3>
+            </div>
+            <form class="quick-quote-form" id="quickQuoteForm">
+              <label class="qq-field">
+                <span>Modelo</span>
+                <select id="qqModel"></select>
+              </label>
+              <label class="qq-field">
+                <span>Capacidad</span>
+                <select id="qqCapacity"></select>
+              </label>
+              <label class="qq-field">
+                <span>Color</span>
+                <select id="qqColor"></select>
+              </label>
+              <div class="qq-output">
+                <span class="qq-output__label">Precio catálogo</span>
+                <strong class="qq-output__price" id="qqPrice">$1500 SOLES</strong>
+              </div>
+              <a id="qqSubmit" class="qq-submit" href="https://wa.me/51930278973" target="_blank" rel="noopener noreferrer">
+                Pedir al 930 278 973 →
+              </a>
+            </form>
+          </div>
+
+          <footer class="closing-footer">
+            <div class="closing-footer__brand">
+              <img src="assets/velz-bear.svg" alt="Velz" width="32" height="31" />
+              <span>VELZ CELULARES · CATALOGO 2026</span>
+            </div>
+            <div class="social-pair">
+              <a href="https://www.tiktok.com/@velz.celulares" target="_blank" rel="noopener noreferrer" class="social-handle">TIKTOK: VELZ.CELULARES</a>
+              <a href="https://www.instagram.com/velz.celulares" target="_blank" rel="noopener noreferrer" class="social-handle">IG: VELZ.CELULARES</a>
+              <a href="tel:+51930278973" class="social-handle">930 278 973</a>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lenis + GSAP + ScrollTrigger via CDN -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
